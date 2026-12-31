@@ -604,20 +604,20 @@
           </p>
 
           <div class="downloads">
-            <a id="dl-mobile" class="btn btn-primary" href="https://drive.usercontent.google.com/download?id=17OHRQ8qMl8CckZeBx1iM7VjamyF9P_FS&export=download&confirm=t" target="_blank" rel="noopener">
+            <a id="dl-mobile" class="btn btn-primary" href="https://drive.usercontent.google.com/download?id=1fmaVXWbKm4mOJXOhTDZC9yh1JkiVEL3K&export=download&confirm=t" target="_blank" rel="noopener">
               <span class="btn-title">
                 <span>Shisen Mobile</span>
-                <span class="tag tag-stable" id="mobile-tag">Mirror v1.6.5</span>
+                <span class="tag tag-stable" id="mobile-tag">Mirror v1.6.6</span>
               </span>
-              <span class="btn-meta" id="mobile-file">shisen-release-v1.6.5.apk</span>
+              <span class="btn-meta" id="mobile-file">shisen-release-v1.6.6.apk</span>
             </a>
 
-            <a id="dl-tv" class="btn btn-tv" href="https://drive.usercontent.google.com/download?id=1rbFqwOefTfvHe_AtmQurVtui84M3YSFk&export=download&confirm=t" target="_blank" rel="noopener">
+            <a id="dl-tv" class="btn btn-tv" href="https://drive.usercontent.google.com/download?id=15t0wSmqdrgWsPp1kMrpu5HqUFUTakhoE&export=download&confirm=t" target="_blank" rel="noopener">
               <span class="btn-title">
                 <span>Shisen TV</span>
-                <span class="tag tag-stable" id="tv-tag">Mirror v1.6.5</span>
+                <span class="tag tag-stable" id="tv-tag">Mirror v1.6.6</span>
               </span>
-              <span class="btn-meta" id="tv-file">shisen-tv-release-v1.6.5.apk</span>
+              <span class="btn-meta" id="tv-file">shisen-tv-release-v1.6.6.apk</span>
             </a>
           </div>
 
@@ -759,7 +759,7 @@
           <ol>
             <li data-i18n-html="tv_dl_1">Pasang aplikasi <strong>Downloader</strong> dari Google Play Store di Android TV.</li>
             <li><span data-i18n="tv_dl_2_a">Buka</span> <code id="tv-dl-url">https://drive.google.com/drive/folders/1pteo0r9yV5QzQxQ2XgJnMGyql2Wdv5Vk</code> <span data-i18n="tv_dl_2_b">di browser Downloader.</span></li>
-            <li><span data-i18n="tv_dl_3_a">Pilih berkas</span> <code id="tv-dl-name">shisen-tv-release-v1.6.5.apk</code> <span data-i18n="tv_dl_3_b">lalu izinkan instalasi dari sumber tidak dikenal saat diminta.</span></li>
+            <li><span data-i18n="tv_dl_3_a">Pilih berkas</span> <code id="tv-dl-name">shisen-tv-release-v1.6.6.apk</code> <span data-i18n="tv_dl_3_b">lalu izinkan instalasi dari sumber tidak dikenal saat diminta.</span></li>
           </ol>
         </div>
 
@@ -777,7 +777,7 @@
             <li data-i18n="tv_adb_2">Jalankan perintah berikut dari komputer pada jaringan Wi-Fi yang sama:</li>
           </ol>
           <pre id="adb-cmd">adb connect &lt;IP_TV&gt;:5555
-adb install -r shisen-tv-release-v1.6.5.apk</pre>
+adb install -r shisen-tv-release-v1.6.6.apk</pre>
         </div>
       </section>
     </main>
@@ -959,29 +959,73 @@ adb install -r shisen-tv-release-v1.6.5.apk</pre>
       });
     });
 
-    // Default ke Google Drive direct download agar aman dari 404/race condition saat repo private;
-    // jika GitHub Releases API publik (200 OK), upgrade otomatis ke rilis GitHub terbaru.
+    // Default ke Google Drive direct download; jika GitHub API publik (200 OK) pakai GitHub,
+    // jika gagal/private baca updates.json lokal di shisen-site agar selalu sinkron.
     const GDRIVE_FALLBACK = {
       folder: 'https://drive.google.com/drive/folders/1pteo0r9yV5QzQxQ2XgJnMGyql2Wdv5Vk',
-      mobileUrl: 'https://drive.usercontent.google.com/download?id=17OHRQ8qMl8CckZeBx1iM7VjamyF9P_FS&export=download&confirm=t',
-      tvUrl: 'https://drive.usercontent.google.com/download?id=1rbFqwOefTfvHe_AtmQurVtui84M3YSFk&export=download&confirm=t',
-      version: 'v1.6.5'
+      mobileUrl: 'https://drive.usercontent.google.com/download?id=1fmaVXWbKm4mOJXOhTDZC9yh1JkiVEL3K&export=download&confirm=t',
+      tvUrl: 'https://drive.usercontent.google.com/download?id=15t0wSmqdrgWsPp1kMrpu5HqUFUTakhoE&export=download&confirm=t',
+      version: 'v1.6.6'
     };
 
+    function applyReleases(releases, isMirror) {
+      if (!Array.isArray(releases) || releases.length === 0) return false;
+      let foundAny = false;
+      const prefix = isMirror ? 'GDrive ' : 'Stable ';
+
+      const stable = releases.find(r => !r.prerelease && !r.draft && (r.assets || []).some(a => /^shisen-release-.*\.apk$/.test(a.name)));
+      if (stable) {
+        const asset = stable.assets.find(a => /^shisen-release-.*\.apk$/.test(a.name));
+        if (asset) {
+          foundAny = true;
+          const btn = document.getElementById('dl-mobile');
+          btn.href = asset.browser_download_url;
+          if (isMirror) { btn.target = '_blank'; btn.rel = 'noopener'; } else { btn.removeAttribute('target'); }
+          document.getElementById('mobile-tag').textContent = prefix + stable.tag_name;
+          document.getElementById('mobile-file').textContent = asset.name;
+        }
+      }
+
+      const tvRel = releases.find(r => !r.prerelease && !r.draft && (r.assets || []).some(a => /^shisen-tv-release-.*\.apk$/.test(a.name)));
+      if (tvRel) {
+        const asset = tvRel.assets.find(a => /^shisen-tv-release-.*\.apk$/.test(a.name));
+        if (asset) {
+          foundAny = true;
+          const btn = document.getElementById('dl-tv');
+          btn.href = asset.browser_download_url;
+          if (isMirror) { btn.target = '_blank'; btn.rel = 'noopener'; } else { btn.removeAttribute('target'); }
+          document.getElementById('tv-tag').textContent = prefix + tvRel.tag_name;
+          document.getElementById('tv-file').textContent = asset.name;
+          document.getElementById('tv-dl-name').textContent = asset.name;
+          document.getElementById('adb-cmd').textContent = 'adb connect <IP_TV>:5555\nadb install -r ' + asset.name;
+        }
+      }
+
+      if (foundAny) {
+        const relUrl = isMirror ? GDRIVE_FALLBACK.folder : 'https://github.com/asfaraguest/shisen/releases';
+        document.getElementById('all-releases-link').href = relUrl;
+        document.getElementById('footer-releases-link').href = relUrl;
+        document.getElementById('tv-dl-url').textContent = relUrl;
+      }
+      return foundAny;
+    }
+
     function applyGdriveFallback() {
-      const mobileBtn = document.getElementById('dl-mobile');
-      const tvBtn = document.getElementById('dl-tv');
-      mobileBtn.href = GDRIVE_FALLBACK.mobileUrl;
-      mobileBtn.target = '_blank';
-      mobileBtn.rel = 'noopener';
-      tvBtn.href = GDRIVE_FALLBACK.tvUrl;
-      tvBtn.target = '_blank';
-      tvBtn.rel = 'noopener';
-      document.getElementById('mobile-tag').textContent = 'GDrive ' + GDRIVE_FALLBACK.version;
-      document.getElementById('tv-tag').textContent = 'GDrive ' + GDRIVE_FALLBACK.version;
-      document.getElementById('all-releases-link').href = GDRIVE_FALLBACK.folder;
-      document.getElementById('footer-releases-link').href = GDRIVE_FALLBACK.folder;
-      document.getElementById('tv-dl-url').textContent = GDRIVE_FALLBACK.folder;
+      fetch('updates.json', { cache: 'no-store' })
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          if (applyReleases(data, true)) return;
+          const mobileBtn = document.getElementById('dl-mobile');
+          const tvBtn = document.getElementById('dl-tv');
+          mobileBtn.href = GDRIVE_FALLBACK.mobileUrl;
+          tvBtn.href = GDRIVE_FALLBACK.tvUrl;
+          document.getElementById('mobile-tag').textContent = 'GDrive ' + GDRIVE_FALLBACK.version;
+          document.getElementById('tv-tag').textContent = 'GDrive ' + GDRIVE_FALLBACK.version;
+        })
+        .catch(() => {
+          document.getElementById('mobile-tag').textContent = 'GDrive ' + GDRIVE_FALLBACK.version;
+          document.getElementById('tv-tag').textContent = 'GDrive ' + GDRIVE_FALLBACK.version;
+        });
     }
 
     fetch('https://api.github.com/repos/asfaraguest/shisen/releases?per_page=10', { cache: 'no-store' })
@@ -990,48 +1034,7 @@ adb install -r shisen-tv-release-v1.6.5.apk</pre>
         return r.json();
       })
       .then(releases => {
-        if (!Array.isArray(releases) || releases.length === 0) {
-          applyGdriveFallback();
-          return;
-        }
-
-        let foundAny = false;
-        const stable = releases.find(r => !r.prerelease && !r.draft && (r.assets || []).some(a => /^shisen-release-.*\.apk$/.test(a.name)));
-        if (stable) {
-          const asset = stable.assets.find(a => /^shisen-release-.*\.apk$/.test(a.name));
-          if (asset) {
-            foundAny = true;
-            const btn = document.getElementById('dl-mobile');
-            btn.href = asset.browser_download_url;
-            btn.removeAttribute('target');
-            document.getElementById('mobile-tag').textContent = 'Stable ' + stable.tag_name;
-            document.getElementById('mobile-file').textContent = asset.name;
-          }
-        }
-
-        const tvRel = releases.find(r => !r.prerelease && !r.draft && (r.assets || []).some(a => /^shisen-tv-release-.*\.apk$/.test(a.name)));
-        if (tvRel) {
-          const asset = tvRel.assets.find(a => /^shisen-tv-release-.*\.apk$/.test(a.name));
-          if (asset) {
-            foundAny = true;
-            const btn = document.getElementById('dl-tv');
-            btn.href = asset.browser_download_url;
-            btn.removeAttribute('target');
-            document.getElementById('tv-tag').textContent = 'Stable ' + tvRel.tag_name;
-            document.getElementById('tv-file').textContent = asset.name;
-            document.getElementById('tv-dl-name').textContent = asset.name;
-            document.getElementById('adb-cmd').textContent = 'adb connect <IP_TV>:5555\nadb install -r ' + asset.name;
-          }
-        }
-
-        if (foundAny) {
-          const ghRelUrl = 'https://github.com/asfaraguest/shisen/releases';
-          document.getElementById('all-releases-link').href = ghRelUrl;
-          document.getElementById('footer-releases-link').href = ghRelUrl;
-          document.getElementById('tv-dl-url').textContent = ghRelUrl;
-        } else {
-          applyGdriveFallback();
-        }
+        if (!applyReleases(releases, false)) applyGdriveFallback();
       })
       .catch(() => applyGdriveFallback());
   </script>
