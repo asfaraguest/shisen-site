@@ -555,7 +555,7 @@
           <div class="eyebrow">Pure Native Java · Guest-Only</div>
           <h1>Nonton anime tanpa iklan, tanpa login.</h1>
           <p class="lead">
-            Pemutar anime native Android dengan Media3 ExoPlayer, Smart Merge subtitle Indonesia, auto-skip intro/outro, dan antarmuka khusus Android TV.
+            Pemutar anime native Android berbasis Media3 ExoPlayer dengan penggabungan subtitle Indonesia, skip intro/outro berbasis komunitas, dan tampilan khusus Android TV.
           </p>
 
           <div class="downloads">
@@ -605,17 +605,17 @@
           <article class="feat">
             <div class="feat-k">01 / SUBTITLE</div>
             <h3>Smart Merge ID</h3>
-            <p>Menggabungkan track Fansub Indonesia (AnimeTosho/OpenSubtitles) dengan terjemahan otomatis dan gap-fill Signs/OP/ED.</p>
+            <p>Menggabungkan track Fansub Indonesia (bila tersedia) dengan terjemahan otomatis serta pengisian baris Signs/OP/ED.</p>
           </article>
           <article class="feat">
             <div class="feat-k">02 / VISUAL</div>
-            <h3>8 Tema Dinamis</h3>
-            <p>Dari Biru Neon (SAO), Eva-01 Magi HUD, YoRHa, Sakura, hingga Liquid Glass—sinkron di katalog dan kontrol pemutar.</p>
+            <h3>8 Tema Visual</h3>
+            <p>Dari Biru Neon (SAO), Eva-01 Magi HUD, YoRHa, Sakura, hingga Liquid Glass untuk katalog dan kontrol pemutar.</p>
           </article>
           <article class="feat">
             <div class="feat-k">03 / NAVIGASI</div>
-            <h3>Dual-Form UI</h3>
-            <p>Gesture OSD &amp; PiP di ponsel; 10-foot UI berbasis D-Pad dan Leanback Launcher khusus Android TV / Google TV.</p>
+            <h3>Mobile &amp; TV</h3>
+            <p>Gesture OSD &amp; PiP di ponsel; antarmuka D-Pad dan Leanback Launcher untuk Android TV / Google TV.</p>
           </article>
         </div>
       </section>
@@ -629,7 +629,7 @@
           <article class="feat">
             <div class="feat-k">STREAM VIDEO</div>
             <h3>Anime &amp; Tokusatsu</h3>
-            <p>Resolusi berjenjang otomatis dengan fallback saat salah satu server sibuk.</p>
+            <p>Mencoba beberapa sumber publik secara berjenjang jika salah satu server sedang tidak merespons.</p>
             <div class="pill-row">
               <span class="pill">HiAnime</span>
               <span class="pill">AniChan</span>
@@ -642,7 +642,7 @@
           <article class="feat">
             <div class="feat-k">METADATA &amp; SKIP</div>
             <h3>Katalog &amp; Segmen</h3>
-            <p>Jadwal tayang, sinopsis, thumbnail episode, serta deteksi OP/ED otomatis.</p>
+            <p>Jadwal tayang, sinopsis, thumbnail episode, serta skip segmen OP/ED jika datanya tersedia.</p>
             <div class="pill-row">
               <span class="pill">AniList GraphQL</span>
               <span class="pill">AniZip</span>
@@ -653,7 +653,7 @@
           <article class="feat">
             <div class="feat-k">SUBTITLE &amp; AI</div>
             <h3>Fansub &amp; Terjemahan</h3>
-            <p>Smart Merge fansub ID/EN dengan terjemahan cepat serta opsi AI BYOK milik pengguna.</p>
+            <p>Mengambil subtitle eksternal bila tersedia, terjemahan mesin, serta opsi AI dengan API key milik pengguna sendiri.</p>
             <div class="pill-row">
               <span class="pill">AnimeTosho</span>
               <span class="pill">OpenSubtitles</span>
@@ -677,7 +677,7 @@
             <h3>Komponen Inti Shisen</h3>
             <ul class="spec-list">
               <li><span><strong>Media3 ExoPlayer</strong> (HLS, OkHttp, UI, Session)</span><span class="lic">Apache-2.0</span></li>
-              <li><span><strong>OkHttp 4.12 + DNS-over-HTTPS</strong> (Anti-Blokir)</span><span class="lic">Apache-2.0</span></li>
+              <li><span><strong>OkHttp 4.12 + DNS-over-HTTPS</strong> (Resolusi DNS Alternatif)</span><span class="lic">Apache-2.0</span></li>
               <li><span><strong>Material &amp; AndroidX</strong> (AppCompat, RecyclerView, CardView)</span><span class="lic">Apache-2.0</span></li>
               <li><span><strong>Jsoup 1.17</strong> (Parser HTML &amp; Scraper)</span><span class="lic">MIT</span></li>
               <li><span><strong>XZ for Java 1.9</strong> (Dekompresi Arsip Subtitle)</span><span class="lic">0BSD / PD</span></li>
@@ -692,7 +692,8 @@
             </p>
             <ul class="spec-list">
               <li><span><strong>Mode Akses</strong></span><span class="lic">Guest-Only (Tanpa Login)</span></li>
-              <li><span><strong>Telemetri &amp; Iklan</strong></span><span class="lic">Nihil / Offline-First DB</span></li>
+              <li><span><strong>Telemetri &amp; Iklan</strong></span><span class="lic">Tidak Ada</span></li>
+              <li><span><strong>Penyimpanan Data</strong></span><span class="lic">Lokal di Perangkat (SQLite)</span></li>
               <li><span><strong>Varian Resmi</strong></span><span class="lic">Mobile &amp; Android TV</span></li>
               <li><span><strong>Bahasa Antarmuka</strong></span><span class="lic">ID · EN · JA · ES</span></li>
             </ul>
@@ -740,7 +741,7 @@ adb install -r shisen-tv-release-v1.6.5.apk</pre>
     </main>
 
     <footer>
-      <span>Shisen (視線) · GPL-3.0</span>
+      <span>Shisen (視線) · GPL-3.0 · Ketersediaan stream &amp; subtitle bergantung pada sumber pihak ketiga.</span>
       <div class="foot-links">
         <a href="https://github.com/asfaraguest/shisen" target="_blank" rel="noopener">Source Code</a>
         <a href="https://github.com/asfaraguest/shisen/releases" target="_blank" rel="noopener">Releases</a>
