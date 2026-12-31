@@ -574,24 +574,24 @@
           </p>
 
           <div class="downloads">
-            <a id="dl-mobile" class="btn btn-primary" href="https://github.com/asfaraguest/shisen/releases/download/v1.6.5/shisen-release-v1.6.5.apk">
+            <a id="dl-mobile" class="btn btn-primary" href="https://drive.usercontent.google.com/download?id=17OHRQ8qMl8CckZeBx1iM7VjamyF9P_FS&export=download&confirm=t" target="_blank" rel="noopener">
               <span class="btn-title">
                 <span>Shisen Mobile</span>
-                <span class="tag tag-stable" id="mobile-tag">Stable v1.6.5</span>
+                <span class="tag tag-stable" id="mobile-tag">Mirror v1.6.5</span>
               </span>
               <span class="btn-meta" id="mobile-file">shisen-release-v1.6.5.apk</span>
             </a>
 
-            <a id="dl-tv" class="btn btn-tv" href="https://github.com/asfaraguest/shisen/releases/download/v1.6.5/shisen-tv-release-v1.6.5.apk">
+            <a id="dl-tv" class="btn btn-tv" href="https://drive.usercontent.google.com/download?id=1rbFqwOefTfvHe_AtmQurVtui84M3YSFk&export=download&confirm=t" target="_blank" rel="noopener">
               <span class="btn-title">
                 <span>Shisen TV</span>
-                <span class="tag tag-stable" id="tv-tag">Stable v1.6.5</span>
+                <span class="tag tag-stable" id="tv-tag">Mirror v1.6.5</span>
               </span>
               <span class="btn-meta" id="tv-file">shisen-tv-release-v1.6.5.apk</span>
             </a>
           </div>
 
-          <p class="note-line">Android 7.0+ · GPL-3.0 · <a href="https://github.com/asfaraguest/shisen/releases" target="_blank" rel="noopener" style="text-decoration: underline;">Semua rilis</a></p>
+          <p class="note-line">Android 7.0+ · GPL-3.0 · <a id="all-releases-link" href="https://drive.google.com/drive/folders/1pteo0r9yV5QzQxQ2XgJnMGyql2Wdv5Vk" target="_blank" rel="noopener" style="text-decoration: underline;">Semua rilis</a></p>
         </div>
 
         <aside class="title-card" aria-label="Identitas Shisen">
@@ -728,7 +728,7 @@
         <div id="tab-downloader" class="tab-panel active" role="tabpanel">
           <ol>
             <li>Pasang aplikasi <strong>Downloader</strong> dari Google Play Store di Android TV.</li>
-            <li>Buka <code>https://github.com/asfaraguest/shisen/releases</code> di browser Downloader.</li>
+            <li>Buka <code id="tv-dl-url">https://drive.google.com/drive/folders/1pteo0r9yV5QzQxQ2XgJnMGyql2Wdv5Vk</code> di browser Downloader.</li>
             <li>Pilih berkas <code id="tv-dl-name">shisen-tv-release-v1.6.5.apk</code> lalu izinkan instalasi dari sumber tidak dikenal saat diminta.</li>
           </ol>
         </div>
@@ -756,7 +756,7 @@ adb install -r shisen-tv-release-v1.6.5.apk</pre>
       <span>Shisen (視線) · GPL-3.0 · Ketersediaan stream &amp; subtitle bergantung pada sumber pihak ketiga.</span>
       <div class="foot-links">
         <a href="https://github.com/asfaraguest/shisen" target="_blank" rel="noopener">Source Code</a>
-        <a href="https://github.com/asfaraguest/shisen/releases" target="_blank" rel="noopener">Releases</a>
+        <a id="footer-releases-link" href="https://drive.google.com/drive/folders/1pteo0r9yV5QzQxQ2XgJnMGyql2Wdv5Vk" target="_blank" rel="noopener">Releases</a>
         <a href="https://trakteer.id/bagus_azizul" target="_blank" rel="noopener">Trakteer</a>
         <a href="https://ko-fi.com/L5J028GNTA" target="_blank" rel="noopener">Ko-fi</a>
       </div>
@@ -774,11 +774,12 @@ adb install -r shisen-tv-release-v1.6.5.apk</pre>
       });
     });
 
-    // Auto-sync tombol download dari GitHub Releases; fallback ke Google Drive jika repo ditutup/private
+    // Default ke Google Drive direct download agar aman dari 404/race condition saat repo private;
+    // jika GitHub Releases API publik (200 OK), upgrade otomatis ke rilis GitHub terbaru.
     const GDRIVE_FALLBACK = {
       folder: 'https://drive.google.com/drive/folders/1pteo0r9yV5QzQxQ2XgJnMGyql2Wdv5Vk',
-      mobileUrl: 'https://drive.google.com/uc?export=download&id=17OHRQ8qMl8CckZeBx1iM7VjamyF9P_FS',
-      tvUrl: 'https://drive.google.com/uc?export=download&id=1rbFqwOefTfvHe_AtmQurVtui84M3YSFk',
+      mobileUrl: 'https://drive.usercontent.google.com/download?id=17OHRQ8qMl8CckZeBx1iM7VjamyF9P_FS&export=download&confirm=t',
+      tvUrl: 'https://drive.usercontent.google.com/download?id=1rbFqwOefTfvHe_AtmQurVtui84M3YSFk&export=download&confirm=t',
       version: 'v1.6.5'
     };
 
@@ -793,9 +794,12 @@ adb install -r shisen-tv-release-v1.6.5.apk</pre>
       tvBtn.rel = 'noopener';
       document.getElementById('mobile-tag').textContent = 'GDrive ' + GDRIVE_FALLBACK.version;
       document.getElementById('tv-tag').textContent = 'GDrive ' + GDRIVE_FALLBACK.version;
+      document.getElementById('all-releases-link').href = GDRIVE_FALLBACK.folder;
+      document.getElementById('footer-releases-link').href = GDRIVE_FALLBACK.folder;
+      document.getElementById('tv-dl-url').textContent = GDRIVE_FALLBACK.folder;
     }
 
-    fetch('https://api.github.com/repos/asfaraguest/shisen/releases?per_page=10')
+    fetch('https://api.github.com/repos/asfaraguest/shisen/releases?per_page=10', { cache: 'no-store' })
       .then(r => {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
@@ -812,7 +816,9 @@ adb install -r shisen-tv-release-v1.6.5.apk</pre>
           const asset = stable.assets.find(a => /^shisen-release-.*\.apk$/.test(a.name));
           if (asset) {
             foundAny = true;
-            document.getElementById('dl-mobile').href = asset.browser_download_url;
+            const btn = document.getElementById('dl-mobile');
+            btn.href = asset.browser_download_url;
+            btn.removeAttribute('target');
             document.getElementById('mobile-tag').textContent = 'Stable ' + stable.tag_name;
             document.getElementById('mobile-file').textContent = asset.name;
           }
@@ -823,7 +829,9 @@ adb install -r shisen-tv-release-v1.6.5.apk</pre>
           const asset = tvRel.assets.find(a => /^shisen-tv-release-.*\.apk$/.test(a.name));
           if (asset) {
             foundAny = true;
-            document.getElementById('dl-tv').href = asset.browser_download_url;
+            const btn = document.getElementById('dl-tv');
+            btn.href = asset.browser_download_url;
+            btn.removeAttribute('target');
             document.getElementById('tv-tag').textContent = 'Stable ' + tvRel.tag_name;
             document.getElementById('tv-file').textContent = asset.name;
             document.getElementById('tv-dl-name').textContent = asset.name;
@@ -831,7 +839,14 @@ adb install -r shisen-tv-release-v1.6.5.apk</pre>
           }
         }
 
-        if (!foundAny) applyGdriveFallback();
+        if (foundAny) {
+          const ghRelUrl = 'https://github.com/asfaraguest/shisen/releases';
+          document.getElementById('all-releases-link').href = ghRelUrl;
+          document.getElementById('footer-releases-link').href = ghRelUrl;
+          document.getElementById('tv-dl-url').textContent = ghRelUrl;
+        } else {
+          applyGdriveFallback();
+        }
       })
       .catch(() => applyGdriveFallback());
   </script>
