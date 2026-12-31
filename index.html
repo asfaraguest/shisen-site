@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shisen (視線) — Native Android Anime Player</title>
-  <meta name="description" content="Pemutar anime native Android (Mobile & Android TV). Pure Java, guest-only, tanpa login, tanpa iklan, tanpa telemetri.">
+  <meta name="description" content="Aplikasi streaming anime native Android (Mobile & Android TV). Pure Java, guest-only, tanpa login, tanpa iklan, tanpa telemetri.">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,19 +12,17 @@
   <style>
     :root {
       --bg: #07090D;
-      --glass: rgba(16, 22, 34, 0.56);
-      --glass-strong: rgba(20, 28, 44, 0.72);
-      --glass-pill: rgba(255, 255, 255, 0.06);
+      --surface: #101622;
+      --surface-2: #172030;
       --ink: #F8FAFC;
       --muted: #CBD5E1;
       --subtle: #94A3B8;
-      --border: rgba(148, 163, 184, 0.22);
-      --specular: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      --line: rgba(148, 163, 184, 0.22);
       --accent: #38BDF8;
       --accent-bright: #7DD3FC;
-      --accent-glass: rgba(56, 189, 248, 0.16);
-      --seal: #FB7185;
-      --seal-glass: rgba(244, 63, 94, 0.16);
+      --accent-dim: rgba(56, 189, 248, 0.16);
+      --seal: #F43F5E;
+      --seal-dim: rgba(244, 63, 94, 0.18);
       --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
       --font-jp: 'Noto Serif JP', 'Hiragino Mincho ProN', serif;
       --font-mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -36,9 +34,8 @@
 
     body {
       background:
-        radial-gradient(48rem 32rem at 85% 6%, rgba(56, 189, 248, 0.18), transparent 60%),
-        radial-gradient(36rem 26rem at 12% 18%, rgba(244, 63, 94, 0.11), transparent 60%),
-        radial-gradient(44rem 30rem at 55% 68%, rgba(56, 189, 248, 0.10), transparent 65%),
+        radial-gradient(60rem 34rem at 82% -8%, rgba(56, 189, 248, 0.1), transparent 65%),
+        radial-gradient(42rem 28rem at 10% 10%, rgba(225, 29, 72, 0.06), transparent 60%),
         var(--bg);
       color: var(--ink);
       font-family: var(--font-sans);
@@ -56,78 +53,67 @@
       padding: 0 28px;
     }
 
-    /* Glass Header */
+    /* Header */
     header {
-      position: sticky;
-      top: 14px;
-      z-index: 40;
-      margin-top: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 22px;
-      background: var(--glass-strong);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
-      border: 1px solid var(--border);
-      box-shadow: var(--specular), 0 12px 32px rgba(0, 0, 0, 0.35);
-      border-radius: 12px;
+      padding: 26px 0;
+      border-bottom: 1px solid var(--line);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-size: 1.15rem;
+      gap: 14px;
+      font-size: 1.2rem;
       font-weight: 700;
       letter-spacing: -0.02em;
     }
 
     .brand img {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
     }
 
     .brand .kanji {
       font-family: var(--font-jp);
       color: var(--muted);
       font-weight: 500;
-      font-size: 1rem;
+      font-size: 1.05rem;
     }
 
     nav {
       display: flex;
       align-items: center;
-      gap: 22px;
-      font-size: 0.96rem;
+      gap: 26px;
+      font-size: 1rem;
       font-weight: 500;
       color: var(--muted);
-      overflow-x: auto;
     }
 
-    nav a { white-space: nowrap; }
     nav a:hover { color: var(--ink); }
 
     /* Hero */
     .hero {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 48px;
+      grid-template-columns: 1.22fr 0.78fr;
+      gap: 52px;
       align-items: center;
-      padding: 64px 0 60px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      padding: 76px 0 68px;
+      border-bottom: 1px solid var(--line);
     }
 
     .eyebrow {
       font-family: var(--font-mono);
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--accent-bright);
-      margin-bottom: 18px;
+      margin-bottom: 20px;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -141,38 +127,35 @@
     }
 
     h1 {
-      font-size: clamp(2.4rem, 5vw, 3.7rem);
+      font-size: clamp(2.45rem, 5.2vw, 3.85rem);
       line-height: 1.08;
       letter-spacing: -0.03em;
       font-weight: 700;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     .lead {
       color: var(--muted);
-      font-size: 1.15rem;
-      max-width: 50ch;
-      margin-bottom: 34px;
+      font-size: 1.18rem;
+      max-width: 52ch;
+      margin-bottom: 36px;
     }
 
     .downloads {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 18px;
+      gap: 16px;
+      margin-bottom: 20px;
     }
 
     .btn {
       display: inline-flex;
       flex-direction: column;
       gap: 5px;
-      padding: 16px 22px;
-      border-radius: 10px;
-      background: var(--glass);
-      backdrop-filter: blur(16px) saturate(140%);
-      -webkit-backdrop-filter: blur(16px) saturate(140%);
-      border: 1px solid var(--border);
-      box-shadow: var(--specular), 0 8px 24px rgba(0, 0, 0, 0.28);
+      padding: 18px 24px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--surface);
       transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
       min-width: 245px;
     }
@@ -183,8 +166,8 @@
     }
 
     .btn-primary {
-      background: var(--accent-glass);
-      border-color: rgba(56, 189, 248, 0.5);
+      background: var(--accent-dim);
+      border-color: rgba(56, 189, 248, 0.55);
     }
 
     .btn-primary:hover, .btn-primary:focus-visible {
@@ -193,8 +176,8 @@
     }
 
     .btn-tv:hover, .btn-tv:focus-visible {
-      border-color: rgba(248, 250, 252, 0.45);
-      background: var(--glass-strong);
+      border-color: rgba(248, 250, 252, 0.5);
+      background: var(--surface-2);
     }
 
     .btn-title {
@@ -203,52 +186,55 @@
       justify-content: space-between;
       gap: 14px;
       font-weight: 700;
-      font-size: 1.06rem;
+      font-size: 1.1rem;
     }
 
     .btn-meta {
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
     .tag {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       font-weight: 600;
       padding: 3px 9px;
-      border-radius: 999px;
+      border-radius: 4px;
       letter-spacing: 0.04em;
       text-transform: uppercase;
+    }
+
+    .tag-stable {
       background: rgba(56, 189, 248, 0.2);
       color: var(--accent-bright);
     }
 
-    .note-line {
-      font-family: var(--font-mono);
-      font-size: 0.84rem;
-      color: var(--subtle);
+    .tag-beta {
+      background: var(--seal-dim);
+      color: #FDA4AF;
     }
 
-    .note-line a { color: var(--accent-bright); text-decoration: underline; }
+    .note-line {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
 
-    /* Signature Anime Glass Viewfinder Card */
+    /* Signature Anime Viewfinder Card */
     .title-card {
       position: relative;
-      background: var(--glass);
-      backdrop-filter: blur(22px) saturate(150%);
-      -webkit-backdrop-filter: blur(22px) saturate(150%);
-      border: 1px solid var(--border);
-      box-shadow: var(--specular), 0 18px 44px rgba(0, 0, 0, 0.42);
-      border-radius: 14px;
-      padding: 34px 28px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 38px 30px;
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 24px;
       align-items: stretch;
-      min-height: 310px;
+      min-height: 320px;
     }
 
+    /* Viewfinder L-brackets */
     .title-card::before,
     .title-card::after {
       content: "";
@@ -260,14 +246,12 @@
       pointer-events: none;
     }
     .title-card::before {
-      top: 10px; left: 10px;
+      top: -1px; left: -1px;
       border-width: 2px 0 0 2px;
-      border-top-left-radius: 4px;
     }
     .title-card::after {
-      bottom: 10px; right: 10px;
+      bottom: -1px; right: -1px;
       border-width: 0 2px 2px 0;
-      border-bottom-right-radius: 4px;
     }
 
     .card-left {
@@ -278,23 +262,23 @@
 
     .card-ep {
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--accent-bright);
       letter-spacing: 0.1em;
     }
 
     .card-icon {
-      width: 78px;
-      height: 78px;
+      width: 80px;
+      height: 80px;
       border-radius: 16px;
-      border: 1px solid var(--border);
-      margin: 20px 0;
+      border: 1px solid var(--line);
+      margin: 22px 0;
     }
 
     .card-specs {
       font-family: var(--font-mono);
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       color: var(--muted);
       display: flex;
       flex-direction: column;
@@ -308,14 +292,14 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      border-left: 1px solid rgba(148, 163, 184, 0.18);
+      border-left: 1px solid var(--line);
       padding-left: 24px;
     }
 
     .vertical-kanji {
       writing-mode: vertical-rl;
       font-family: var(--font-jp);
-      font-size: 3.1rem;
+      font-size: 3.15rem;
       font-weight: 700;
       letter-spacing: 0.22em;
       line-height: 1;
@@ -325,98 +309,51 @@
     .hanko {
       writing-mode: vertical-rl;
       font-family: var(--font-jp);
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      color: var(--seal);
-      background: var(--seal-glass);
-      border: 1.5px solid rgba(244, 63, 94, 0.65);
-      padding: 7px 5px;
-      border-radius: 4px;
+      color: #FDA4AF;
+      border: 1.5px solid rgba(244, 63, 94, 0.78);
+      padding: 8px 6px;
+      border-radius: 3px;
       letter-spacing: 0.16em;
     }
 
-    /* Sections */
+    /* Features */
     section {
-      padding: 56px 0;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      padding: 64px 0;
+      border-bottom: 1px solid var(--line);
     }
 
     .sec-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 28px;
+      margin-bottom: 32px;
       gap: 16px;
     }
 
     h2 {
-      font-size: 1.6rem;
+      font-size: 1.65rem;
       font-weight: 700;
       letter-spacing: -0.02em;
     }
 
     .sec-sub {
       font-family: var(--font-mono);
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       color: var(--subtle);
     }
 
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      gap: 22px;
     }
 
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-
-    .glass-card {
-      background: var(--glass);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
-      border: 1px solid var(--border);
-      box-shadow: var(--specular), 0 10px 28px rgba(0, 0, 0, 0.25);
-      padding: 24px;
-      border-radius: 12px;
-    }
-
-    .feat-k {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--accent-bright);
-      margin-bottom: 8px;
-    }
-
-    .glass-card h3 {
-      font-size: 1.12rem;
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-
-    .glass-card p {
-      font-size: 0.96rem;
-      color: var(--muted);
-    }
-
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .pill {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--ink);
-      background: var(--glass-pill);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      padding: 5px 11px;
-      border-radius: 999px;
+      gap: 22px;
     }
 
     .spec-list {
@@ -433,8 +370,8 @@
       align-items: baseline;
       gap: 14px;
       padding-bottom: 10px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-      font-size: 0.94rem;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.96rem;
       color: var(--muted);
     }
 
@@ -442,47 +379,85 @@
     .spec-list strong { color: var(--ink); font-weight: 600; }
     .spec-list .lic {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--accent-bright);
       white-space: nowrap;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--ink);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      padding: 5px 11px;
+      border-radius: 4px;
+    }
+
+    .feat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 26px;
+      border-radius: 6px;
+    }
+
+    .feat-k {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-bright);
+      margin-bottom: 10px;
+    }
+
+    .feat h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .feat p {
+      font-size: 0.98rem;
+      color: var(--muted);
     }
 
     /* TV Install Tabs */
     .tabs {
       display: flex;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       flex-wrap: wrap;
     }
 
     .tab-btn {
       font-family: var(--font-mono);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 500;
       padding: 10px 18px;
-      background: var(--glass);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: var(--surface);
       color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
       cursor: pointer;
     }
 
     .tab-btn[aria-selected="true"] {
       color: var(--ink);
       border-color: var(--accent);
-      background: var(--accent-glass);
+      background: var(--accent-dim);
     }
 
     .tab-panel {
-      background: var(--glass);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
-      border: 1px solid var(--border);
-      box-shadow: var(--specular);
-      border-radius: 12px;
-      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 26px;
       display: none;
     }
 
@@ -491,7 +466,7 @@
     .tab-panel ol {
       padding-left: 22px;
       color: var(--muted);
-      font-size: 0.98rem;
+      font-size: 1rem;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -501,21 +476,21 @@
 
     code {
       font-family: var(--font-mono);
-      font-size: 0.88rem;
-      background: var(--glass-pill);
-      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
       padding: 3px 8px;
-      border-radius: 5px;
+      border-radius: 4px;
       color: var(--accent-bright);
     }
 
     pre {
       font-family: var(--font-mono);
-      font-size: 0.88rem;
-      background: rgba(7, 9, 13, 0.65);
-      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
       padding: 14px 16px;
-      border-radius: 8px;
+      border-radius: 6px;
       overflow-x: auto;
       margin-top: 12px;
       color: var(--ink);
@@ -523,35 +498,33 @@
 
     /* Footer */
     footer {
-      padding: 34px 0 52px;
+      padding: 36px 0 56px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 18px;
-      font-size: 0.92rem;
-      color: var(--subtle);
+      font-size: 0.95rem;
+      color: var(--muted);
     }
 
     .foot-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 20px;
-      color: var(--muted);
+      gap: 22px;
     }
 
     .foot-links a:hover { color: var(--ink); }
 
-    @media (max-width: 840px) {
+    @media (max-width: 820px) {
       html { font-size: 16px; }
-      header { padding: 12px 16px; }
       .hero {
         grid-template-columns: 1fr;
-        padding: 40px 0;
-        gap: 32px;
+        padding: 48px 0;
+        gap: 36px;
       }
       .grid-3, .grid-2 { grid-template-columns: 1fr; }
-      nav { gap: 14px; font-size: 0.9rem; }
+      nav { gap: 16px; font-size: 0.92rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -567,7 +540,7 @@
         <span>Shisen</span>
         <span class="kanji">視線</span>
       </a>
-      <nav aria-label="Navigasi utama">
+      <nav>
         <a href="#fitur">Fitur</a>
         <a href="#sumber">Sumber</a>
         <a href="#komponen">Lisensi</a>
@@ -577,7 +550,7 @@
     </header>
 
     <main>
-      <section class="hero">
+      <section class="hero" style="border-bottom: 1px solid var(--line);">
         <div>
           <div class="eyebrow">Pure Native Java · Guest-Only</div>
           <h1>Nonton anime tanpa iklan, tanpa login.</h1>
@@ -589,7 +562,7 @@
             <a id="dl-mobile" class="btn btn-primary" href="https://github.com/asfaraguest/shisen/releases/download/v1.6.5/shisen-release-v1.6.5.apk">
               <span class="btn-title">
                 <span>Shisen Mobile</span>
-                <span class="tag" id="mobile-tag">Stable v1.6.5</span>
+                <span class="tag tag-stable" id="mobile-tag">Stable v1.6.5</span>
               </span>
               <span class="btn-meta" id="mobile-file">shisen-release-v1.6.5.apk</span>
             </a>
@@ -597,13 +570,13 @@
             <a id="dl-tv" class="btn btn-tv" href="https://github.com/asfaraguest/shisen/releases/download/v1.6.5/shisen-tv-release-v1.6.5.apk">
               <span class="btn-title">
                 <span>Shisen TV</span>
-                <span class="tag" id="tv-tag">Stable v1.6.5</span>
+                <span class="tag tag-stable" id="tv-tag">Stable v1.6.5</span>
               </span>
               <span class="btn-meta" id="tv-file">shisen-tv-release-v1.6.5.apk</span>
             </a>
           </div>
 
-          <p class="note-line">Android 7.0+ · GPL-3.0 · <a href="https://github.com/asfaraguest/shisen/releases" target="_blank" rel="noopener">Semua rilis</a></p>
+          <p class="note-line">Android 7.0+ · GPL-3.0 · <a href="https://github.com/asfaraguest/shisen/releases" target="_blank" rel="noopener" style="text-decoration: underline;">Semua rilis</a></p>
         </div>
 
         <aside class="title-card" aria-label="Identitas Shisen">
@@ -625,21 +598,21 @@
 
       <section id="fitur">
         <div class="sec-head">
-          <h2>Fitur Utama</h2>
+          <h2>Ringkas, langsung putar</h2>
           <span class="sec-sub">MOBILE &amp; ANDROID TV</span>
         </div>
         <div class="grid-3">
-          <article class="glass-card">
+          <article class="feat">
             <div class="feat-k">01 / SUBTITLE</div>
             <h3>Smart Merge ID</h3>
             <p>Menggabungkan track Fansub Indonesia (bila tersedia) dengan terjemahan otomatis serta pengisian baris Signs/OP/ED.</p>
           </article>
-          <article class="glass-card">
+          <article class="feat">
             <div class="feat-k">02 / VISUAL</div>
             <h3>8 Tema Visual</h3>
             <p>Dari Biru Neon (SAO), Eva-01 Magi HUD, YoRHa, Sakura, hingga Liquid Glass untuk katalog dan kontrol pemutar.</p>
           </article>
-          <article class="glass-card">
+          <article class="feat">
             <div class="feat-k">03 / NAVIGASI</div>
             <h3>Mobile &amp; TV</h3>
             <p>Gesture OSD &amp; PiP di ponsel; antarmuka D-Pad dan Leanback Launcher untuk Android TV / Google TV.</p>
@@ -653,7 +626,7 @@
           <span class="sec-sub">MULTI-SOURCE · PARITAS TATAP</span>
         </div>
         <div class="grid-3">
-          <article class="glass-card">
+          <article class="feat">
             <div class="feat-k">STREAM VIDEO</div>
             <h3>Anime &amp; Tokusatsu</h3>
             <p>Mencoba beberapa sumber publik secara berjenjang jika salah satu server sedang tidak merespons.</p>
@@ -666,7 +639,7 @@
               <span class="pill">Internet Archive</span>
             </div>
           </article>
-          <article class="glass-card">
+          <article class="feat">
             <div class="feat-k">METADATA &amp; SKIP</div>
             <h3>Katalog &amp; Segmen</h3>
             <p>Jadwal tayang, sinopsis, thumbnail episode, serta skip segmen OP/ED jika datanya tersedia.</p>
@@ -677,7 +650,7 @@
               <span class="pill">Tatap Parity</span>
             </div>
           </article>
-          <article class="glass-card">
+          <article class="feat">
             <div class="feat-k">SUBTITLE &amp; AI</div>
             <h3>Fansub &amp; Terjemahan</h3>
             <p>Mengambil subtitle eksternal bila tersedia, terjemahan mesin, serta opsi AI dengan API key milik pengguna sendiri.</p>
@@ -699,7 +672,7 @@
           <span class="sec-sub">PURE NATIVE JAVA · GPL-3.0</span>
         </div>
         <div class="grid-2">
-          <article class="glass-card">
+          <article class="feat">
             <div class="feat-k">ELEMEN &amp; STACK</div>
             <h3>Komponen Inti Shisen</h3>
             <ul class="spec-list">
@@ -711,10 +684,10 @@
               <li><span><strong>SQLite Lokal &amp; Canvas Drawable</strong> (Cache, Tema, Riwayat)</span><span class="lic">Native Android</span></li>
             </ul>
           </article>
-          <article class="glass-card">
+          <article class="feat">
             <div class="feat-k">LISENSI &amp; PRIVASI</div>
             <h3>GNU General Public License v3.0</h3>
-            <p style="margin-bottom: 12px;">
+            <p style="margin-bottom: 14px;">
               Kode sumber <strong>Shisen</strong> dirilis di bawah lisensi <strong>GPL-3.0</strong>. Anda bebas mempelajari, memodifikasi, dan mendistribusikan ulang selama tetap menyertakan lisensi yang sama.
             </p>
             <ul class="spec-list">
@@ -779,6 +752,7 @@ adb install -r shisen-tv-release-v1.6.5.apk</pre>
   </div>
 
   <script>
+    // Tab switching
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', 'false'));
@@ -788,6 +762,7 @@ adb install -r shisen-tv-release-v1.6.5.apk</pre>
       });
     });
 
+    // Auto-sync tombol download dari GitHub Releases (Mobile Stable vs TV Beta)
     fetch('https://api.github.com/repos/asfaraguest/shisen/releases?per_page=10')
       .then(r => r.ok ? r.json() : null)
       .then(releases => {
