@@ -2,258 +2,272 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shisen (視線) — Native Android Anime Player</title>
   <meta name="description" content="Pemutar anime native Android (Mobile & Android TV). Pure Java, guest-only, tanpa login, tanpa iklan, tanpa telemetri.">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+JP:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* Apple Dark Mode Semantic Palette */
-      --bg-base: #000000;
-      --bg-elevated: #1C1C1E;
-      --bg-elevated-2: #2C2C2E;
-      --bg-material: rgba(28, 28, 30, 0.72);
-      --label-primary: #FFFFFF;
-      --label-secondary: rgba(235, 235, 245, 0.76);
-      --label-tertiary: rgba(235, 235, 245, 0.54);
-      --separator: rgba(84, 84, 88, 0.55);
-      --hairline: rgba(255, 255, 255, 0.10);
+      --bg: #07090D;
+      --glass: rgba(16, 22, 34, 0.56);
+      --glass-strong: rgba(20, 28, 44, 0.72);
+      --glass-pill: rgba(255, 255, 255, 0.06);
+      --ink: #F8FAFC;
+      --muted: #CBD5E1;
+      --subtle: #94A3B8;
+      --border: rgba(148, 163, 184, 0.22);
+      --specular: inset 0 1px 0 rgba(255, 255, 255, 0.09);
       --accent: #38BDF8;
-      --accent-fill: rgba(56, 189, 248, 0.18);
+      --accent-bright: #7DD3FC;
+      --accent-glass: rgba(56, 189, 248, 0.16);
       --seal: #FB7185;
-      --seal-fill: rgba(244, 63, 94, 0.18);
-
-      /* HIG System Typography */
-      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
-      --font-jp: "Noto Serif JP", "Hiragino Mincho ProN", serif;
-      --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
-
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
-      --gutter: 20px;
+      --seal-glass: rgba(244, 63, 94, 0.16);
+      --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-jp: 'Noto Serif JP', 'Hiragino Mincho ProN', serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html {
-      scroll-behavior: smooth;
-      font-size: 17px; /* iOS HIG default body */
-      background: var(--bg-base);
-    }
+    html { scroll-behavior: smooth; font-size: 17px; }
 
     body {
       background:
-        radial-gradient(56rem 32rem at 80% -10%, rgba(56, 189, 248, 0.10), transparent 60%),
-        var(--bg-base);
-      color: var(--label-primary);
+        radial-gradient(48rem 32rem at 85% 6%, rgba(56, 189, 248, 0.18), transparent 60%),
+        radial-gradient(36rem 26rem at 12% 18%, rgba(244, 63, 94, 0.11), transparent 60%),
+        radial-gradient(44rem 30rem at 55% 68%, rgba(56, 189, 248, 0.10), transparent 65%),
+        var(--bg);
+      color: var(--ink);
       font-family: var(--font-sans);
       font-size: 1rem;
-      line-height: 1.5;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
     }
 
     a { color: inherit; text-decoration: none; }
 
-    .safe-wrap {
-      max-width: 1060px;
+    .wrap {
+      max-width: 1140px;
       margin: 0 auto;
-      padding-left: max(var(--gutter), env(safe-area-inset-left));
-      padding-right: max(var(--gutter), env(safe-area-inset-right));
+      padding: 0 28px;
     }
 
-    /* Translucent Top Navigation Bar (HIG Material) */
-    .nav-bar {
+    /* Glass Header */
+    header {
       position: sticky;
-      top: 0;
-      z-index: 50;
-      background: var(--bg-material);
-      backdrop-filter: blur(20px) saturate(180%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      border-bottom: 0.5px solid var(--separator);
-    }
-
-    .nav-inner {
+      top: 14px;
+      z-index: 40;
+      margin-top: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 56px;
-      gap: 16px;
+      padding: 14px 22px;
+      background: var(--glass-strong);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid var(--border);
+      box-shadow: var(--specular), 0 12px 32px rgba(0, 0, 0, 0.35);
+      border-radius: 12px;
     }
 
     .brand {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 1.06rem;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      min-height: 44px;
+      gap: 12px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
     }
 
     .brand img {
-      width: 30px;
-      height: 30px;
-      border-radius: 7px;
-      border: 0.5px solid var(--hairline);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
     }
 
     .brand .kanji {
       font-family: var(--font-jp);
-      color: var(--label-tertiary);
+      color: var(--muted);
       font-weight: 500;
-      font-size: 0.95rem;
+      font-size: 1rem;
     }
 
     nav {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 22px;
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--muted);
       overflow-x: auto;
     }
 
-    nav a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding: 0 12px;
-      border-radius: 999px;
-      font-size: 0.94rem;
-      font-weight: 500;
-      color: var(--label-secondary);
-      white-space: nowrap;
-      transition: background 0.16s ease, color 0.16s ease;
-    }
-
-    nav a:hover, nav a:focus-visible {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--label-primary);
-      outline: none;
-    }
+    nav a { white-space: nowrap; }
+    nav a:hover { color: var(--ink); }
 
     /* Hero */
     .hero {
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
-      gap: 40px;
+      gap: 48px;
       align-items: center;
-      padding: 56px 0 48px;
+      padding: 64px 0 60px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
     }
 
     .eyebrow {
-      font-size: 0.82rem;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
       font-weight: 600;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 12px;
+      color: var(--accent-bright);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: var(--accent);
     }
 
     h1 {
-      font-size: clamp(2.1rem, 4.6vw, 3.1rem);
-      line-height: 1.1;
-      letter-spacing: -0.025em;
+      font-size: clamp(2.4rem, 5vw, 3.7rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
       font-weight: 700;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
     }
 
     .lead {
-      color: var(--label-secondary);
-      font-size: 1.06rem;
-      max-width: 48ch;
-      margin-bottom: 28px;
+      color: var(--muted);
+      font-size: 1.15rem;
+      max-width: 50ch;
+      margin-bottom: 34px;
     }
 
-    /* Action Buttons (HIG >= 44pt hit target, rounded pill/card) */
     .downloads {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 14px;
+      margin-bottom: 18px;
     }
 
     .btn {
       display: inline-flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 3px;
-      min-height: 60px;
-      padding: 12px 20px;
-      border-radius: var(--radius-md);
-      background: var(--bg-elevated);
-      border: 0.5px solid var(--hairline);
-      min-width: 230px;
-      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+      gap: 5px;
+      padding: 16px 22px;
+      border-radius: 10px;
+      background: var(--glass);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      border: 1px solid var(--border);
+      box-shadow: var(--specular), 0 8px 24px rgba(0, 0, 0, 0.28);
+      transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+      min-width: 245px;
     }
 
     .btn:hover, .btn:focus-visible {
-      transform: translateY(-1px);
+      transform: translateY(-2px);
       outline: none;
     }
 
     .btn-primary {
-      background: var(--accent-fill);
-      border-color: rgba(56, 189, 248, 0.45);
+      background: var(--accent-glass);
+      border-color: rgba(56, 189, 248, 0.5);
     }
 
     .btn-primary:hover, .btn-primary:focus-visible {
-      background: rgba(56, 189, 248, 0.25);
-      border-color: var(--accent);
+      border-color: var(--accent-bright);
+      background: rgba(56, 189, 248, 0.24);
     }
 
-    .btn-secondary:hover, .btn-secondary:focus-visible {
-      background: var(--bg-elevated-2);
-      border-color: rgba(255, 255, 255, 0.24);
+    .btn-tv:hover, .btn-tv:focus-visible {
+      border-color: rgba(248, 250, 252, 0.45);
+      background: var(--glass-strong);
     }
 
     .btn-title {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      font-weight: 600;
-      font-size: 1rem;
+      gap: 14px;
+      font-weight: 700;
+      font-size: 1.06rem;
     }
 
     .btn-meta {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--label-secondary);
+      font-size: 0.8rem;
+      color: var(--muted);
     }
 
     .tag {
-      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
       font-weight: 600;
       padding: 3px 9px;
       border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       background: rgba(56, 189, 248, 0.2);
-      color: var(--accent);
+      color: var(--accent-bright);
     }
 
-    .footnote {
-      font-size: 0.82rem;
-      color: var(--label-tertiary);
+    .note-line {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--subtle);
     }
 
-    .footnote a {
-      color: var(--accent);
-    }
+    .note-line a { color: var(--accent-bright); text-decoration: underline; }
 
-    /* Signature Anime Card (Elevated HIG Card + Viewfinder Kanji) */
+    /* Signature Anime Glass Viewfinder Card */
     .title-card {
-      background: var(--bg-elevated);
-      border: 0.5px solid var(--hairline);
-      border-radius: var(--radius-lg);
-      padding: 28px;
+      position: relative;
+      background: var(--glass);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid var(--border);
+      box-shadow: var(--specular), 0 18px 44px rgba(0, 0, 0, 0.42);
+      border-radius: 14px;
+      padding: 34px 28px;
       display: grid;
       grid-template-columns: 1fr auto;
-      gap: 20px;
+      gap: 24px;
       align-items: stretch;
-      min-height: 276px;
+      min-height: 310px;
+    }
+
+    .title-card::before,
+    .title-card::after {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-color: var(--accent);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .title-card::before {
+      top: 10px; left: 10px;
+      border-width: 2px 0 0 2px;
+      border-top-left-radius: 4px;
+    }
+    .title-card::after {
+      bottom: 10px; right: 10px;
+      border-width: 0 2px 2px 0;
+      border-bottom-right-radius: 4px;
     }
 
     .card-left {
@@ -262,129 +276,132 @@
       justify-content: space-between;
     }
 
-    .card-kicker {
+    .card-ep {
       font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      color: var(--accent);
-      letter-spacing: 0.06em;
+      color: var(--accent-bright);
+      letter-spacing: 0.1em;
     }
 
     .card-icon {
-      width: 76px;
-      height: 76px;
-      border-radius: 17px;
-      border: 0.5px solid var(--hairline);
-      margin: 18px 0;
+      width: 78px;
+      height: 78px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      margin: 20px 0;
     }
 
     .card-specs {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--muted);
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      font-size: 0.84rem;
-      color: var(--label-secondary);
+      gap: 6px;
     }
 
-    .card-specs strong {
-      color: var(--label-primary);
-      font-weight: 600;
-    }
+    .card-specs strong { color: var(--ink); font-weight: 600; }
 
     .card-right {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      border-left: 0.5px solid var(--separator);
-      padding-left: 22px;
+      border-left: 1px solid rgba(148, 163, 184, 0.18);
+      padding-left: 24px;
     }
 
     .vertical-kanji {
       writing-mode: vertical-rl;
       font-family: var(--font-jp);
-      font-size: 2.9rem;
+      font-size: 3.1rem;
       font-weight: 700;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.22em;
       line-height: 1;
-      color: var(--label-primary);
+      color: var(--ink);
     }
 
     .hanko {
       writing-mode: vertical-rl;
       font-family: var(--font-jp);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: var(--seal);
-      background: var(--seal-fill);
-      border: 1px solid rgba(251, 113, 133, 0.45);
+      background: var(--seal-glass);
+      border: 1.5px solid rgba(244, 63, 94, 0.65);
       padding: 7px 5px;
-      border-radius: 6px;
-      letter-spacing: 0.14em;
+      border-radius: 4px;
+      letter-spacing: 0.16em;
     }
 
-    /* Sections (HIG Grouped Spacing) */
+    /* Sections */
     section {
-      padding: 40px 0;
-      border-top: 0.5px solid var(--separator);
+      padding: 56px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
     }
 
-    .sec-header {
-      margin-bottom: 20px;
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 28px;
+      gap: 16px;
     }
 
-    .sec-header h2 {
-      font-size: 1.45rem;
+    h2 {
+      font-size: 1.6rem;
       font-weight: 700;
       letter-spacing: -0.02em;
-      margin-bottom: 4px;
     }
 
-    .sec-header p {
-      font-size: 0.92rem;
-      color: var(--label-tertiary);
+    .sec-sub {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--subtle);
     }
 
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      gap: 20px;
     }
 
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
+      gap: 20px;
     }
 
-    .card {
-      background: var(--bg-elevated);
-      border: 0.5px solid var(--hairline);
-      border-radius: var(--radius-md);
-      padding: 20px;
+    .glass-card {
+      background: var(--glass);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid var(--border);
+      box-shadow: var(--specular), 0 10px 28px rgba(0, 0, 0, 0.25);
+      padding: 24px;
+      border-radius: 12px;
     }
 
-    .card-label {
-      font-size: 0.76rem;
+    .feat-k {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
       font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-
-    .card h3 {
-      font-size: 1.06rem;
-      font-weight: 600;
+      color: var(--accent-bright);
       margin-bottom: 8px;
     }
 
-    .card p {
-      font-size: 0.94rem;
-      color: var(--label-secondary);
+    .glass-card h3 {
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin-bottom: 10px;
     }
 
-    /* Chips / Pills */
+    .glass-card p {
+      font-size: 0.96rem;
+      color: var(--muted);
+    }
+
     .pill-row {
       display: flex;
       flex-wrap: wrap;
@@ -393,155 +410,148 @@
     }
 
     .pill {
+      font-family: var(--font-mono);
       font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--label-primary);
-      background: var(--bg-elevated-2);
+      color: var(--ink);
+      background: var(--glass-pill);
+      border: 1px solid rgba(148, 163, 184, 0.2);
       padding: 5px 11px;
       border-radius: 999px;
     }
 
-    /* HIG Inset Grouped List */
-    .grouped-list {
+    .spec-list {
       list-style: none;
-      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
     }
 
-    .grouped-list li {
+    .spec-list li {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 14px;
-      padding: 11px 0;
-      border-bottom: 0.5px solid var(--separator);
-      font-size: 0.92rem;
-      color: var(--label-secondary);
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      font-size: 0.94rem;
+      color: var(--muted);
     }
 
-    .grouped-list li:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .grouped-list strong {
-      color: var(--label-primary);
-      font-weight: 600;
-    }
-
-    .grouped-list .meta {
+    .spec-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .spec-list strong { color: var(--ink); font-weight: 600; }
+    .spec-list .lic {
       font-family: var(--font-mono);
       font-size: 0.78rem;
-      color: var(--accent);
+      color: var(--accent-bright);
       white-space: nowrap;
     }
 
-    /* HIG Segmented Control */
-    .segmented {
-      display: inline-flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      padding: 4px;
-      background: rgba(118, 118, 128, 0.24);
-      border-radius: 12px;
+    /* TV Install Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
       margin-bottom: 16px;
+      flex-wrap: wrap;
     }
 
-    .seg-btn {
-      font-family: var(--font-sans);
+    .tab-btn {
+      font-family: var(--font-mono);
       font-size: 0.88rem;
-      font-weight: 600;
-      min-height: 36px;
-      padding: 6px 16px;
-      border: none;
-      border-radius: 9px;
-      background: transparent;
-      color: var(--label-secondary);
+      font-weight: 500;
+      padding: 10px 18px;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
       cursor: pointer;
-      transition: background 0.16s ease, color 0.16s ease;
     }
 
-    .seg-btn[aria-selected="true"] {
-      background: var(--bg-elevated-2);
-      color: var(--label-primary);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    .tab-btn[aria-selected="true"] {
+      color: var(--ink);
+      border-color: var(--accent);
+      background: var(--accent-glass);
     }
 
     .tab-panel {
-      background: var(--bg-elevated);
-      border: 0.5px solid var(--hairline);
-      border-radius: var(--radius-md);
-      padding: 22px;
+      background: var(--glass);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid var(--border);
+      box-shadow: var(--specular);
+      border-radius: 12px;
+      padding: 24px;
       display: none;
     }
 
     .tab-panel.active { display: block; }
 
     .tab-panel ol {
-      padding-left: 20px;
-      color: var(--label-secondary);
-      font-size: 0.95rem;
+      padding-left: 22px;
+      color: var(--muted);
+      font-size: 0.98rem;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .tab-panel strong { color: var(--label-primary); }
+    .tab-panel strong { color: var(--ink); }
 
     code {
       font-family: var(--font-mono);
-      font-size: 0.84rem;
-      background: var(--bg-elevated-2);
-      padding: 2px 7px;
-      border-radius: 6px;
-      color: var(--accent);
+      font-size: 0.88rem;
+      background: var(--glass-pill);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 5px;
+      color: var(--accent-bright);
     }
 
     pre {
       font-family: var(--font-mono);
-      font-size: 0.84rem;
-      background: var(--bg-elevated-2);
+      font-size: 0.88rem;
+      background: rgba(7, 9, 13, 0.65);
+      border: 1px solid var(--border);
       padding: 14px 16px;
-      border-radius: var(--radius-sm);
+      border-radius: 8px;
       overflow-x: auto;
       margin-top: 12px;
-      color: var(--label-primary);
+      color: var(--ink);
     }
 
     /* Footer */
     footer {
-      border-top: 0.5px solid var(--separator);
-      padding: 28px 0 calc(36px + env(safe-area-inset-bottom));
+      padding: 34px 0 52px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
-      font-size: 0.86rem;
-      color: var(--label-tertiary);
+      gap: 18px;
+      font-size: 0.92rem;
+      color: var(--subtle);
     }
 
     .foot-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 18px;
+      gap: 20px;
+      color: var(--muted);
     }
 
-    .foot-links a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      color: var(--label-secondary);
-    }
-
-    .foot-links a:hover { color: var(--label-primary); }
+    .foot-links a:hover { color: var(--ink); }
 
     @media (max-width: 840px) {
+      html { font-size: 16px; }
+      header { padding: 12px 16px; }
       .hero {
         grid-template-columns: 1fr;
-        padding: 36px 0 32px;
-        gap: 28px;
+        padding: 40px 0;
+        gap: 32px;
       }
       .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      nav { gap: 14px; font-size: 0.9rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -550,8 +560,8 @@
   </style>
 </head>
 <body>
-  <header class="nav-bar">
-    <div class="safe-wrap nav-inner">
+  <div class="wrap">
+    <header>
       <a class="brand" href="#">
         <img src="icon.svg" alt="Shisen">
         <span>Shisen</span>
@@ -561,201 +571,201 @@
         <a href="#fitur">Fitur</a>
         <a href="#sumber">Sumber</a>
         <a href="#komponen">Lisensi</a>
-        <a href="#tv">TV</a>
+        <a href="#tv">Android TV</a>
         <a href="https://github.com/asfaraguest/shisen" target="_blank" rel="noopener">GitHub</a>
       </nav>
-    </div>
-  </header>
+    </header>
 
-  <main class="safe-wrap">
-    <section class="hero" style="border-top: none;">
-      <div>
-        <div class="eyebrow">Pure Native Java · Guest-Only</div>
-        <h1>Nonton anime tanpa iklan, tanpa login.</h1>
-        <p class="lead">
-          Pemutar anime native Android berbasis Media3 ExoPlayer dengan penggabungan subtitle Indonesia, skip intro/outro berbasis komunitas, dan tampilan khusus Android TV.
-        </p>
-
-        <div class="downloads">
-          <a id="dl-mobile" class="btn btn-primary" href="https://github.com/asfaraguest/shisen/releases/download/v1.6.5/shisen-release-v1.6.5.apk">
-            <span class="btn-title">
-              <span>Shisen Mobile</span>
-              <span class="tag" id="mobile-tag">Stable v1.6.5</span>
-            </span>
-            <span class="btn-meta" id="mobile-file">shisen-release-v1.6.5.apk</span>
-          </a>
-
-          <a id="dl-tv" class="btn btn-secondary" href="https://github.com/asfaraguest/shisen/releases/download/v1.6.5/shisen-tv-release-v1.6.5.apk">
-            <span class="btn-title">
-              <span>Shisen TV</span>
-              <span class="tag" id="tv-tag">Stable v1.6.5</span>
-            </span>
-            <span class="btn-meta" id="tv-file">shisen-tv-release-v1.6.5.apk</span>
-          </a>
-        </div>
-
-        <p class="footnote">Android 7.0+ · GPL-3.0 · <a href="https://github.com/asfaraguest/shisen/releases" target="_blank" rel="noopener">Semua rilis GitHub</a></p>
-      </div>
-
-      <aside class="title-card" aria-label="Ringkasan aplikasi Shisen">
-        <div class="card-left">
-          <div class="card-kicker">SHISEN.APP</div>
-          <img class="card-icon" src="icon.svg" alt="Logo Shisen">
-          <div class="card-specs">
-            <span>Engine: <strong>Media3 ExoPlayer</strong></span>
-            <span>Sumber: <strong>3-Tier Fallback</strong></span>
-            <span>Data: <strong>Lokal SQLite</strong></span>
-          </div>
-        </div>
-        <div class="card-right">
-          <div class="vertical-kanji" aria-hidden="true">視線</div>
-          <div class="hanko" aria-hidden="true">無広告</div>
-        </div>
-      </aside>
-    </section>
-
-    <section id="fitur">
-      <div class="sec-header">
-        <h2>Fitur Utama</h2>
-        <p>Dirancang ringan untuk ponsel dan Android TV</p>
-      </div>
-      <div class="grid-3">
-        <article class="card">
-          <div class="card-label">Subtitle</div>
-          <h3>Smart Merge ID</h3>
-          <p>Menggabungkan track Fansub Indonesia (bila tersedia) dengan terjemahan otomatis serta pengisian baris Signs/OP/ED.</p>
-        </article>
-        <article class="card">
-          <div class="card-label">Visual</div>
-          <h3>8 Tema Visual</h3>
-          <p>Dari Biru Neon (SAO), Eva-01 Magi HUD, YoRHa, Sakura, hingga Liquid Glass untuk katalog dan kontrol pemutar.</p>
-        </article>
-        <article class="card">
-          <div class="card-label">Navigasi</div>
-          <h3>Mobile &amp; TV</h3>
-          <p>Gesture OSD &amp; PiP di ponsel; antarmuka D-Pad dan Leanback Launcher untuk Android TV / Google TV.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="sumber">
-      <div class="sec-header">
-        <h2>Sumber Konten &amp; Subtitle</h2>
-        <p>Mengambil data dari sumber publik pihak ketiga</p>
-      </div>
-      <div class="grid-3">
-        <article class="card">
-          <div class="card-label">Stream Video</div>
-          <h3>Anime &amp; Tokusatsu</h3>
-          <p>Mencoba beberapa sumber publik secara berjenjang jika salah satu server sedang tidak merespons.</p>
-          <div class="pill-row">
-            <span class="pill">HiAnime</span>
-            <span class="pill">AniChan</span>
-            <span class="pill">Otakudesu</span>
-            <span class="pill">Miruro</span>
-            <span class="pill">Tokuplay</span>
-            <span class="pill">Internet Archive</span>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card-label">Metadata &amp; Skip</div>
-          <h3>Katalog &amp; Segmen</h3>
-          <p>Jadwal tayang, sinopsis, thumbnail episode, serta skip segmen OP/ED jika datanya tersedia.</p>
-          <div class="pill-row">
-            <span class="pill">AniList GraphQL</span>
-            <span class="pill">AniZip</span>
-            <span class="pill">AniSkip v2</span>
-            <span class="pill">Tatap Parity</span>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card-label">Subtitle &amp; AI</div>
-          <h3>Fansub &amp; Terjemahan</h3>
-          <p>Mengambil subtitle eksternal bila tersedia, terjemahan mesin, serta opsi AI dengan API key milik pengguna sendiri.</p>
-          <div class="pill-row">
-            <span class="pill">AnimeTosho</span>
-            <span class="pill">OpenSubtitles</span>
-            <span class="pill">Kitsunekko</span>
-            <span class="pill">Google GTX</span>
-            <span class="pill">DeepTranslate</span>
-            <span class="pill">AI BYOK (Gemini/Groq/OpenAI/NIM/Ollama)</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="komponen">
-      <div class="sec-header">
-        <h2>Elemen Aplikasi &amp; Lisensi</h2>
-        <p>Pure Native Java · Tanpa Telemetri</p>
-      </div>
-      <div class="grid-2">
-        <article class="card">
-          <div class="card-label">Elemen &amp; Stack</div>
-          <h3>Komponen Inti Shisen</h3>
-          <ul class="grouped-list">
-            <li><span><strong>Media3 ExoPlayer</strong> (HLS, OkHttp, UI, Session)</span><span class="meta">Apache-2.0</span></li>
-            <li><span><strong>OkHttp 4.12 + DNS-over-HTTPS</strong> (Resolusi DNS Alternatif)</span><span class="meta">Apache-2.0</span></li>
-            <li><span><strong>Material &amp; AndroidX</strong> (AppCompat, RecyclerView, CardView)</span><span class="meta">Apache-2.0</span></li>
-            <li><span><strong>Jsoup 1.17</strong> (Parser HTML &amp; Scraper)</span><span class="meta">MIT</span></li>
-            <li><span><strong>XZ for Java 1.9</strong> (Dekompresi Arsip Subtitle)</span><span class="meta">0BSD / PD</span></li>
-            <li><span><strong>SQLite Lokal &amp; Canvas Drawable</strong> (Cache, Tema, Riwayat)</span><span class="meta">Native Android</span></li>
-          </ul>
-        </article>
-        <article class="card">
-          <div class="card-label">Lisensi &amp; Privasi</div>
-          <h3>GNU General Public License v3.0</h3>
-          <p style="margin-bottom: 12px;">
-            Kode sumber <strong>Shisen</strong> dirilis di bawah lisensi <strong>GPL-3.0</strong>. Anda bebas mempelajari, memodifikasi, dan mendistribusikan ulang selama tetap menyertakan lisensi yang sama.
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Pure Native Java · Guest-Only</div>
+          <h1>Nonton anime tanpa iklan, tanpa login.</h1>
+          <p class="lead">
+            Pemutar anime native Android berbasis Media3 ExoPlayer dengan penggabungan subtitle Indonesia, skip intro/outro berbasis komunitas, dan tampilan khusus Android TV.
           </p>
-          <ul class="grouped-list">
-            <li><span><strong>Mode Akses</strong></span><span class="meta">Guest-Only (Tanpa Login)</span></li>
-            <li><span><strong>Telemetri &amp; Iklan</strong></span><span class="meta">Tidak Ada</span></li>
-            <li><span><strong>Penyimpanan Data</strong></span><span class="meta">Lokal di Perangkat (SQLite)</span></li>
-            <li><span><strong>Varian Resmi</strong></span><span class="meta">Mobile &amp; Android TV</span></li>
-            <li><span><strong>Bahasa Antarmuka</strong></span><span class="meta">ID · EN · JA · ES</span></li>
-          </ul>
-        </article>
-      </div>
-    </section>
 
-    <section id="tv">
-      <div class="sec-header">
-        <h2>Pasang di Android TV</h2>
-        <p>Pilih metode instalasi sesuai perangkat Anda</p>
-      </div>
+          <div class="downloads">
+            <a id="dl-mobile" class="btn btn-primary" href="https://github.com/asfaraguest/shisen/releases/download/v1.6.5/shisen-release-v1.6.5.apk">
+              <span class="btn-title">
+                <span>Shisen Mobile</span>
+                <span class="tag" id="mobile-tag">Stable v1.6.5</span>
+              </span>
+              <span class="btn-meta" id="mobile-file">shisen-release-v1.6.5.apk</span>
+            </a>
 
-      <div class="segmented" role="tablist" aria-label="Metode instalasi Android TV">
-        <button class="seg-btn" role="tab" aria-selected="true" data-tab="downloader">Downloader</button>
-        <button class="seg-btn" role="tab" aria-selected="false" data-tab="sftv">Send Files to TV</button>
-        <button class="seg-btn" role="tab" aria-selected="false" data-tab="adb">ADB</button>
-      </div>
+            <a id="dl-tv" class="btn btn-tv" href="https://github.com/asfaraguest/shisen/releases/download/v1.6.5/shisen-tv-release-v1.6.5.apk">
+              <span class="btn-title">
+                <span>Shisen TV</span>
+                <span class="tag" id="tv-tag">Stable v1.6.5</span>
+              </span>
+              <span class="btn-meta" id="tv-file">shisen-tv-release-v1.6.5.apk</span>
+            </a>
+          </div>
 
-      <div id="tab-downloader" class="tab-panel active" role="tabpanel">
-        <ol>
-          <li>Pasang aplikasi <strong>Downloader</strong> dari Google Play Store di Android TV.</li>
-          <li>Buka <code>https://github.com/asfaraguest/shisen/releases</code> di browser Downloader.</li>
-          <li>Pilih berkas <code id="tv-dl-name">shisen-tv-release-v1.6.5.apk</code> lalu izinkan instalasi dari sumber tidak dikenal saat diminta.</li>
-        </ol>
-      </div>
+          <p class="note-line">Android 7.0+ · GPL-3.0 · <a href="https://github.com/asfaraguest/shisen/releases" target="_blank" rel="noopener">Semua rilis</a></p>
+        </div>
 
-      <div id="tab-sftv" class="tab-panel" role="tabpanel">
-        <ol>
-          <li>Unduh APK <strong>Shisen TV</strong> di ponsel lewat tombol di atas.</li>
-          <li>Buka <strong>Send Files to TV</strong> di TV (pilih <em>Receive</em>) dan di ponsel (pilih <em>Send</em>) pada Wi-Fi yang sama.</li>
-          <li>Buka File Manager di TV → folder <code>Download</code> → instal APK.</li>
-        </ol>
-      </div>
+        <aside class="title-card" aria-label="Identitas Shisen">
+          <div class="card-left">
+            <div class="card-ep">SYS // SHISEN.APP</div>
+            <img class="card-icon" src="icon.svg" alt="Logo Shisen">
+            <div class="card-specs">
+              <span>Engine: <strong>Media3 ExoPlayer</strong></span>
+              <span>Sumber: <strong>3-Tier Fallback</strong></span>
+              <span>Data: <strong>Lokal SQLite</strong></span>
+            </div>
+          </div>
+          <div class="card-right">
+            <div class="vertical-kanji" aria-hidden="true">視線</div>
+            <div class="hanko" aria-hidden="true">無広告</div>
+          </div>
+        </aside>
+      </section>
 
-      <div id="tab-adb" class="tab-panel" role="tabpanel">
-        <ol>
-          <li>Aktifkan <strong>USB / Network Debugging</strong> di Developer Options TV.</li>
-          <li>Jalankan perintah berikut dari komputer pada jaringan Wi-Fi yang sama:</li>
-        </ol>
-        <pre id="adb-cmd">adb connect &lt;IP_TV&gt;:5555
+      <section id="fitur">
+        <div class="sec-head">
+          <h2>Fitur Utama</h2>
+          <span class="sec-sub">MOBILE &amp; ANDROID TV</span>
+        </div>
+        <div class="grid-3">
+          <article class="glass-card">
+            <div class="feat-k">01 / SUBTITLE</div>
+            <h3>Smart Merge ID</h3>
+            <p>Menggabungkan track Fansub Indonesia (bila tersedia) dengan terjemahan otomatis serta pengisian baris Signs/OP/ED.</p>
+          </article>
+          <article class="glass-card">
+            <div class="feat-k">02 / VISUAL</div>
+            <h3>8 Tema Visual</h3>
+            <p>Dari Biru Neon (SAO), Eva-01 Magi HUD, YoRHa, Sakura, hingga Liquid Glass untuk katalog dan kontrol pemutar.</p>
+          </article>
+          <article class="glass-card">
+            <div class="feat-k">03 / NAVIGASI</div>
+            <h3>Mobile &amp; TV</h3>
+            <p>Gesture OSD &amp; PiP di ponsel; antarmuka D-Pad dan Leanback Launcher untuk Android TV / Google TV.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="sumber">
+        <div class="sec-head">
+          <h2>Sumber Konten &amp; Subtitle</h2>
+          <span class="sec-sub">MULTI-SOURCE · PARITAS TATAP</span>
+        </div>
+        <div class="grid-3">
+          <article class="glass-card">
+            <div class="feat-k">STREAM VIDEO</div>
+            <h3>Anime &amp; Tokusatsu</h3>
+            <p>Mencoba beberapa sumber publik secara berjenjang jika salah satu server sedang tidak merespons.</p>
+            <div class="pill-row">
+              <span class="pill">HiAnime</span>
+              <span class="pill">AniChan</span>
+              <span class="pill">Otakudesu</span>
+              <span class="pill">Miruro</span>
+              <span class="pill">Tokuplay</span>
+              <span class="pill">Internet Archive</span>
+            </div>
+          </article>
+          <article class="glass-card">
+            <div class="feat-k">METADATA &amp; SKIP</div>
+            <h3>Katalog &amp; Segmen</h3>
+            <p>Jadwal tayang, sinopsis, thumbnail episode, serta skip segmen OP/ED jika datanya tersedia.</p>
+            <div class="pill-row">
+              <span class="pill">AniList GraphQL</span>
+              <span class="pill">AniZip</span>
+              <span class="pill">AniSkip v2</span>
+              <span class="pill">Tatap Parity</span>
+            </div>
+          </article>
+          <article class="glass-card">
+            <div class="feat-k">SUBTITLE &amp; AI</div>
+            <h3>Fansub &amp; Terjemahan</h3>
+            <p>Mengambil subtitle eksternal bila tersedia, terjemahan mesin, serta opsi AI dengan API key milik pengguna sendiri.</p>
+            <div class="pill-row">
+              <span class="pill">AnimeTosho</span>
+              <span class="pill">OpenSubtitles</span>
+              <span class="pill">Kitsunekko</span>
+              <span class="pill">Google GTX</span>
+              <span class="pill">DeepTranslate</span>
+              <span class="pill">AI BYOK (Gemini/Groq/OpenAI/NIM/Ollama)</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="komponen">
+        <div class="sec-head">
+          <h2>Elemen Aplikasi &amp; Lisensi</h2>
+          <span class="sec-sub">PURE NATIVE JAVA · GPL-3.0</span>
+        </div>
+        <div class="grid-2">
+          <article class="glass-card">
+            <div class="feat-k">ELEMEN &amp; STACK</div>
+            <h3>Komponen Inti Shisen</h3>
+            <ul class="spec-list">
+              <li><span><strong>Media3 ExoPlayer</strong> (HLS, OkHttp, UI, Session)</span><span class="lic">Apache-2.0</span></li>
+              <li><span><strong>OkHttp 4.12 + DNS-over-HTTPS</strong> (Resolusi DNS Alternatif)</span><span class="lic">Apache-2.0</span></li>
+              <li><span><strong>Material &amp; AndroidX</strong> (AppCompat, RecyclerView, CardView)</span><span class="lic">Apache-2.0</span></li>
+              <li><span><strong>Jsoup 1.17</strong> (Parser HTML &amp; Scraper)</span><span class="lic">MIT</span></li>
+              <li><span><strong>XZ for Java 1.9</strong> (Dekompresi Arsip Subtitle)</span><span class="lic">0BSD / PD</span></li>
+              <li><span><strong>SQLite Lokal &amp; Canvas Drawable</strong> (Cache, Tema, Riwayat)</span><span class="lic">Native Android</span></li>
+            </ul>
+          </article>
+          <article class="glass-card">
+            <div class="feat-k">LISENSI &amp; PRIVASI</div>
+            <h3>GNU General Public License v3.0</h3>
+            <p style="margin-bottom: 12px;">
+              Kode sumber <strong>Shisen</strong> dirilis di bawah lisensi <strong>GPL-3.0</strong>. Anda bebas mempelajari, memodifikasi, dan mendistribusikan ulang selama tetap menyertakan lisensi yang sama.
+            </p>
+            <ul class="spec-list">
+              <li><span><strong>Mode Akses</strong></span><span class="lic">Guest-Only (Tanpa Login)</span></li>
+              <li><span><strong>Telemetri &amp; Iklan</strong></span><span class="lic">Tidak Ada</span></li>
+              <li><span><strong>Penyimpanan Data</strong></span><span class="lic">Lokal di Perangkat (SQLite)</span></li>
+              <li><span><strong>Varian Resmi</strong></span><span class="lic">Mobile &amp; Android TV</span></li>
+              <li><span><strong>Bahasa Antarmuka</strong></span><span class="lic">ID · EN · JA · ES</span></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="tv">
+        <div class="sec-head">
+          <h2>Pasang di Android TV</h2>
+          <span class="sec-sub">PILIH METODE</span>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Metode instalasi Android TV">
+          <button class="tab-btn" role="tab" aria-selected="true" data-tab="downloader">Downloader</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="sftv">Send Files to TV</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="adb">ADB</button>
+        </div>
+
+        <div id="tab-downloader" class="tab-panel active" role="tabpanel">
+          <ol>
+            <li>Pasang aplikasi <strong>Downloader</strong> dari Google Play Store di Android TV.</li>
+            <li>Buka <code>https://github.com/asfaraguest/shisen/releases</code> di browser Downloader.</li>
+            <li>Pilih berkas <code id="tv-dl-name">shisen-tv-release-v1.6.5.apk</code> lalu izinkan instalasi dari sumber tidak dikenal saat diminta.</li>
+          </ol>
+        </div>
+
+        <div id="tab-sftv" class="tab-panel" role="tabpanel">
+          <ol>
+            <li>Unduh APK <strong>Shisen TV</strong> di ponsel lewat tombol di atas.</li>
+            <li>Buka <strong>Send Files to TV</strong> di TV (pilih <em>Receive</em>) dan di ponsel (pilih <em>Send</em>) pada Wi-Fi yang sama.</li>
+            <li>Buka File Manager di TV → folder <code>Download</code> → instal APK.</li>
+          </ol>
+        </div>
+
+        <div id="tab-adb" class="tab-panel" role="tabpanel">
+          <ol>
+            <li>Aktifkan <strong>USB / Network Debugging</strong> di Developer Options TV.</li>
+            <li>Jalankan perintah berikut dari komputer pada jaringan Wi-Fi yang sama:</li>
+          </ol>
+          <pre id="adb-cmd">adb connect &lt;IP_TV&gt;:5555
 adb install -r shisen-tv-release-v1.6.5.apk</pre>
-      </div>
-    </section>
+        </div>
+      </section>
+    </main>
 
     <footer>
       <span>Shisen (視線) · GPL-3.0 · Ketersediaan stream &amp; subtitle bergantung pada sumber pihak ketiga.</span>
@@ -766,20 +776,18 @@ adb install -r shisen-tv-release-v1.6.5.apk</pre>
         <a href="https://ko-fi.com/L5J028GNTA" target="_blank" rel="noopener">Ko-fi</a>
       </div>
     </footer>
-  </main>
+  </div>
 
   <script>
-    // Segmented control tab switching
-    document.querySelectorAll('.seg-btn').forEach(btn => {
+    document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.seg-btn').forEach(b => b.setAttribute('aria-selected', 'false'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', 'false'));
         document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
         btn.setAttribute('aria-selected', 'true');
         document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
       });
     });
 
-    // Auto-sync tombol download dari GitHub Releases (hanya Stable)
     fetch('https://api.github.com/repos/asfaraguest/shisen/releases?per_page=10')
       .then(r => r.ok ? r.json() : null)
       .then(releases => {
