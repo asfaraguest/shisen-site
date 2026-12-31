@@ -1,0 +1,21 @@
+[
+  {
+    "tag_name": "v1.6.5",
+    "prerelease": false,
+    "draft": false,
+    "html_url": "https://drive.google.com/drive/folders/1pteo0r9yV5QzQxQ2XgJnMGyql2Wdv5Vk",
+    "body": "Rilis stabil Shisen v1.6.5 (Mobile & Android TV).",
+    "assets": [
+      {
+        "name": "shisen-release-v1.6.5.apk",
+        "size": 5653027,
+        "browser_download_url": "https://drive.usercontent.google.com/download?id=17OHRQ8qMl8CckZeBx1iM7VjamyF9P_FS&export=download&confirm=t"
+      },
+      {
+        "name": "shisen-tv-release-v1.6.5.apk",
+        "size": 5833341,
+        "browser_download_url": "https://drive.usercontent.google.com/download?id=1rbFqwOefTfvHe_AtmQurVtui84M3YSFk&export=download&confirm=t"
+      }
+    ]
+  }
+]
