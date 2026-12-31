@@ -97,6 +97,32 @@
 
     nav a:hover { color: var(--ink); }
 
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      overflow: hidden;
+    }
+
+    .lang-btn {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--accent-dim);
+      color: var(--accent-bright);
+    }
+
     /* Hero */
     .hero {
       display: grid;
@@ -556,20 +582,24 @@
         <span class="kanji">視線</span>
       </a>
       <nav>
-        <a href="#fitur">Fitur</a>
-        <a href="#sumber">Sumber</a>
-        <a href="#komponen">Lisensi</a>
+        <a href="#fitur" data-i18n="nav_features">Fitur</a>
+        <a href="#sumber" data-i18n="nav_sources">Sumber</a>
+        <a href="#komponen" data-i18n="nav_license">Lisensi</a>
         <a href="#tv">Android TV</a>
         <a href="https://github.com/asfaraguest/shisen" target="_blank" rel="noopener">GitHub</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="id" aria-pressed="true">ID</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
       </nav>
     </header>
 
     <main>
       <section class="hero">
         <div>
-          <div class="eyebrow">Android Native · Guest-Only</div>
-          <h1>Nonton anime tanpa iklan, tanpa login.</h1>
-          <p class="lead">
+          <div class="eyebrow" data-i18n="eyebrow">Android Native · Guest-Only</div>
+          <h1 data-i18n="hero_title">Nonton anime tanpa iklan, tanpa login.</h1>
+          <p class="lead" data-i18n="hero_lead">
             Pemutar anime Java native untuk ponsel Android dan Android TV. Ringan, tanpa akun, dan tanpa pelacakan.
           </p>
 
@@ -591,7 +621,7 @@
             </a>
           </div>
 
-          <p class="note-line">Android 7.0+ · GPL-3.0 · <a id="all-releases-link" href="https://drive.google.com/drive/folders/1pteo0r9yV5QzQxQ2XgJnMGyql2Wdv5Vk" target="_blank" rel="noopener" style="text-decoration: underline;">Semua rilis</a></p>
+          <p class="note-line"><span data-i18n="note_prefix">Android 7.0+ · GPL-3.0 · </span><a id="all-releases-link" href="https://drive.google.com/drive/folders/1pteo0r9yV5QzQxQ2XgJnMGyql2Wdv5Vk" target="_blank" rel="noopener" style="text-decoration: underline;" data-i18n="all_releases">Semua rilis</a></p>
         </div>
 
         <aside class="title-card" aria-label="Identitas Shisen">
@@ -600,8 +630,8 @@
             <img class="card-icon" src="icon.svg" alt="Logo Shisen">
             <div class="card-specs">
               <span>Player: <strong>Media3 ExoPlayer</strong></span>
-              <span>Sumber: <strong>3-Tier Fallback</strong></span>
-              <span>Data: <strong>SQLite Lokal</strong></span>
+              <span><span data-i18n="spec_source_k">Sumber</span>: <strong data-i18n="spec_source_v">3-Tier Fallback</strong></span>
+              <span>Data: <strong data-i18n="spec_data_v">SQLite Lokal</strong></span>
             </div>
           </div>
           <div class="card-right">
@@ -613,48 +643,48 @@
 
       <section id="fitur">
         <div class="sec-head">
-          <h2>Ringkas, langsung putar</h2>
+          <h2 data-i18n="sec_feat_title">Ringkas, langsung putar</h2>
           <span class="sec-sub">MOBILE &amp; ANDROID TV</span>
         </div>
         <div class="grid-3">
           <article class="feat">
             <div class="feat-k">SUBTITLE</div>
             <h3>Smart Merge ID</h3>
-            <p>Menggabungkan track Fansub Indonesia (bila tersedia) dengan terjemahan mesin serta pengisian baris Signs/OP/ED.</p>
+            <p data-i18n="feat1_desc">Menggabungkan track Fansub Indonesia (bila tersedia) dengan terjemahan mesin serta pengisian baris Signs/OP/ED.</p>
           </article>
           <article class="feat">
-            <div class="feat-k">TEMA</div>
-            <h3>8 Tampilan</h3>
-            <p>Dari Biru Neon (SAO), Eva-01 Magi HUD, YoRHa, Sakura, hingga Liquid Glass untuk katalog dan kontrol pemutar.</p>
+            <div class="feat-k" data-i18n="feat2_k">TEMA</div>
+            <h3 data-i18n="feat2_title">8 Tampilan</h3>
+            <p data-i18n="feat2_desc">Dari Biru Neon (SAO), Eva-01 Magi HUD, YoRHa, Sakura, hingga Liquid Glass untuk katalog dan kontrol pemutar.</p>
           </article>
           <article class="feat">
-            <div class="feat-k">PERANGKAT</div>
+            <div class="feat-k" data-i18n="feat3_k">PERANGKAT</div>
             <h3>Mobile &amp; TV</h3>
-            <p>Gesture OSD &amp; PiP di ponsel; navigasi D-Pad dan Leanback Launcher di Android TV.</p>
+            <p data-i18n="feat3_desc">Gesture OSD &amp; PiP di ponsel; navigasi D-Pad dan Leanback Launcher di Android TV.</p>
           </article>
         </div>
       </section>
 
       <section id="sumber">
         <div class="sec-head">
-          <h2>Sumber Konten &amp; Subtitle</h2>
-          <span class="sec-sub">MULTI-SOURCE · PARITAS TATAP</span>
+          <h2 data-i18n="sec_src_title">Sumber Konten &amp; Subtitle</h2>
+          <span class="sec-sub" data-i18n="sec_src_sub">MULTI-SOURCE · PARITAS TATAP</span>
         </div>
         <div class="grid-3">
           <article class="feat">
             <div class="feat-k">STREAM VIDEO</div>
             <h3>Anime &amp; Tokusatsu</h3>
-            <p>Mencoba beberapa sumber publik secara berjenjang jika salah satu server sedang tidak merespons.</p>
+            <p data-i18n="src1_desc">Mencoba beberapa sumber publik secara berjenjang jika salah satu server sedang tidak merespons.</p>
             <div class="pill-row">
-              <span class="pill">Mirror Anime (Tier 1–3)</span>
-              <span class="pill">Mirror Tokusatsu</span>
+              <span class="pill" data-i18n="pill_anime_mirror">Mirror Anime (Tier 1–3)</span>
+              <span class="pill" data-i18n="pill_toku_mirror">Mirror Tokusatsu</span>
               <span class="pill">Internet Archive</span>
             </div>
           </article>
           <article class="feat">
-            <div class="feat-k">METADATA &amp; SKIP</div>
-            <h3>Katalog &amp; Segmen</h3>
-            <p>Jadwal tayang, sinopsis, thumbnail episode, serta skip segmen OP/ED jika datanya tersedia.</p>
+            <div class="feat-k" data-i18n="src2_k">METADATA &amp; SKIP</div>
+            <h3 data-i18n="src2_title">Katalog &amp; Segmen</h3>
+            <p data-i18n="src2_desc">Jadwal tayang, sinopsis, thumbnail episode, serta skip segmen OP/ED jika datanya tersedia.</p>
             <div class="pill-row">
               <span class="pill">AniList GraphQL</span>
               <span class="pill">AniZip</span>
@@ -663,9 +693,9 @@
             </div>
           </article>
           <article class="feat">
-            <div class="feat-k">SUBTITLE &amp; AI</div>
-            <h3>Fansub &amp; Terjemahan</h3>
-            <p>Mengambil subtitle eksternal bila tersedia, terjemahan mesin, serta opsi AI dengan API key milik pengguna sendiri.</p>
+            <div class="feat-k" data-i18n="src3_k">SUBTITLE &amp; AI</div>
+            <h3 data-i18n="src3_title">Fansub &amp; Terjemahan</h3>
+            <p data-i18n="src3_desc">Mengambil subtitle eksternal bila tersedia, terjemahan mesin, serta opsi AI dengan API key milik pengguna sendiri.</p>
             <div class="pill-row">
               <span class="pill">AnimeTosho</span>
               <span class="pill">OpenSubtitles</span>
@@ -680,34 +710,34 @@
 
       <section id="komponen">
         <div class="sec-head">
-          <h2>Elemen Aplikasi &amp; Lisensi</h2>
+          <h2 data-i18n="sec_comp_title">Elemen Aplikasi &amp; Lisensi</h2>
           <span class="sec-sub">PURE NATIVE JAVA · GPL-3.0</span>
         </div>
         <div class="grid-2">
           <article class="feat">
-            <div class="feat-k">ELEMEN &amp; STACK</div>
-            <h3>Komponen Inti Shisen</h3>
+            <div class="feat-k" data-i18n="comp_k">ELEMEN &amp; STACK</div>
+            <h3 data-i18n="comp_title">Komponen Inti Shisen</h3>
             <ul class="spec-list">
               <li><span><strong>Media3 ExoPlayer</strong> (HLS, OkHttp, UI, Session)</span><span class="lic">Apache-2.0</span></li>
-              <li><span><strong>OkHttp 4.12 + DNS-over-HTTPS</strong> (Resolusi DNS Alternatif)</span><span class="lic">Apache-2.0</span></li>
+              <li><span><strong>OkHttp 4.12 + DNS-over-HTTPS</strong> (<span data-i18n="comp_dns">Resolusi DNS Alternatif</span>)</span><span class="lic">Apache-2.0</span></li>
               <li><span><strong>Material &amp; AndroidX</strong> (AppCompat, RecyclerView, CardView)</span><span class="lic">Apache-2.0</span></li>
-              <li><span><strong>Jsoup 1.17</strong> (Parser HTML &amp; Scraper)</span><span class="lic">MIT</span></li>
-              <li><span><strong>XZ for Java 1.9</strong> (Dekompresi Arsip Subtitle)</span><span class="lic">0BSD / PD</span></li>
-              <li><span><strong>SQLite Lokal &amp; Canvas Drawable</strong> (Cache, Tema, Riwayat)</span><span class="lic">Native Android</span></li>
+              <li><span><strong>Jsoup 1.17</strong> (<span data-i18n="comp_jsoup">Parser HTML &amp; Scraper</span>)</span><span class="lic">MIT</span></li>
+              <li><span><strong>XZ for Java 1.9</strong> (<span data-i18n="comp_xz">Dekompresi Arsip Subtitle</span>)</span><span class="lic">0BSD / PD</span></li>
+              <li><span><strong data-i18n="comp_sqlite">SQLite Lokal &amp; Canvas Drawable</strong> (<span data-i18n="comp_sqlite_desc">Cache, Tema, Riwayat</span>)</span><span class="lic">Native Android</span></li>
             </ul>
           </article>
           <article class="feat">
-            <div class="feat-k">LISENSI &amp; PRIVASI</div>
+            <div class="feat-k" data-i18n="lic_k">LISENSI &amp; PRIVASI</div>
             <h3>GNU General Public License v3.0</h3>
-            <p style="margin-bottom: 14px;">
+            <p style="margin-bottom: 14px;" data-i18n-html="lic_desc">
               Kode sumber <strong>Shisen</strong> dirilis di bawah lisensi <strong>GPL-3.0</strong>. Anda bebas mempelajari, memodifikasi, dan mendistribusikan ulang selama tetap menyertakan lisensi yang sama.
             </p>
             <ul class="spec-list">
-              <li><span><strong>Mode Akses</strong></span><span class="lic">Guest-Only (Tanpa Login)</span></li>
-              <li><span><strong>Telemetri &amp; Iklan</strong></span><span class="lic">Tidak Ada</span></li>
-              <li><span><strong>Penyimpanan Data</strong></span><span class="lic">Lokal di Perangkat (SQLite)</span></li>
-              <li><span><strong>Varian Resmi</strong></span><span class="lic">Mobile &amp; Android TV</span></li>
-              <li><span><strong>Bahasa Antarmuka</strong></span><span class="lic">ID · EN · JA · ES</span></li>
+              <li><span><strong data-i18n="priv1_k">Mode Akses</strong></span><span class="lic" data-i18n="priv1_v">Guest-Only (Tanpa Login)</span></li>
+              <li><span><strong data-i18n="priv2_k">Telemetri &amp; Iklan</strong></span><span class="lic" data-i18n="priv2_v">Tidak Ada</span></li>
+              <li><span><strong data-i18n="priv3_k">Penyimpanan Data</strong></span><span class="lic" data-i18n="priv3_v">Lokal di Perangkat (SQLite)</span></li>
+              <li><span><strong data-i18n="priv4_k">Varian Resmi</strong></span><span class="lic">Mobile &amp; Android TV</span></li>
+              <li><span><strong data-i18n="priv5_k">Bahasa Antarmuka</strong></span><span class="lic">ID · EN · JA · ES</span></li>
             </ul>
           </article>
         </div>
@@ -715,8 +745,8 @@
 
       <section id="tv">
         <div class="sec-head">
-          <h2>Pasang di Android TV</h2>
-          <span class="sec-sub">PILIH METODE</span>
+          <h2 data-i18n="sec_tv_title">Pasang di Android TV</h2>
+          <span class="sec-sub" data-i18n="sec_tv_sub">PILIH METODE</span>
         </div>
 
         <div class="tabs" role="tablist" aria-label="Metode instalasi Android TV">
@@ -727,24 +757,24 @@
 
         <div id="tab-downloader" class="tab-panel active" role="tabpanel">
           <ol>
-            <li>Pasang aplikasi <strong>Downloader</strong> dari Google Play Store di Android TV.</li>
-            <li>Buka <code id="tv-dl-url">https://drive.google.com/drive/folders/1pteo0r9yV5QzQxQ2XgJnMGyql2Wdv5Vk</code> di browser Downloader.</li>
-            <li>Pilih berkas <code id="tv-dl-name">shisen-tv-release-v1.6.5.apk</code> lalu izinkan instalasi dari sumber tidak dikenal saat diminta.</li>
+            <li data-i18n-html="tv_dl_1">Pasang aplikasi <strong>Downloader</strong> dari Google Play Store di Android TV.</li>
+            <li><span data-i18n="tv_dl_2_a">Buka</span> <code id="tv-dl-url">https://drive.google.com/drive/folders/1pteo0r9yV5QzQxQ2XgJnMGyql2Wdv5Vk</code> <span data-i18n="tv_dl_2_b">di browser Downloader.</span></li>
+            <li><span data-i18n="tv_dl_3_a">Pilih berkas</span> <code id="tv-dl-name">shisen-tv-release-v1.6.5.apk</code> <span data-i18n="tv_dl_3_b">lalu izinkan instalasi dari sumber tidak dikenal saat diminta.</span></li>
           </ol>
         </div>
 
         <div id="tab-sftv" class="tab-panel" role="tabpanel">
           <ol>
-            <li>Unduh APK <strong>Shisen TV</strong> di ponsel lewat tombol di atas.</li>
-            <li>Buka <strong>Send Files to TV</strong> di TV (pilih <em>Receive</em>) dan di ponsel (pilih <em>Send</em>) pada Wi-Fi yang sama.</li>
-            <li>Buka File Manager di TV → folder <code>Download</code> → instal APK.</li>
+            <li data-i18n-html="tv_sftv_1">Unduh APK <strong>Shisen TV</strong> di ponsel lewat tombol di atas.</li>
+            <li data-i18n-html="tv_sftv_2">Buka <strong>Send Files to TV</strong> di TV (pilih <em>Receive</em>) dan di ponsel (pilih <em>Send</em>) pada Wi-Fi yang sama.</li>
+            <li data-i18n-html="tv_sftv_3">Buka File Manager di TV → folder <code>Download</code> → instal APK.</li>
           </ol>
         </div>
 
         <div id="tab-adb" class="tab-panel" role="tabpanel">
           <ol>
-            <li>Aktifkan <strong>USB / Network Debugging</strong> di Developer Options TV.</li>
-            <li>Jalankan perintah berikut dari komputer pada jaringan Wi-Fi yang sama:</li>
+            <li data-i18n-html="tv_adb_1">Aktifkan <strong>USB / Network Debugging</strong> di Developer Options TV.</li>
+            <li data-i18n="tv_adb_2">Jalankan perintah berikut dari komputer pada jaringan Wi-Fi yang sama:</li>
           </ol>
           <pre id="adb-cmd">adb connect &lt;IP_TV&gt;:5555
 adb install -r shisen-tv-release-v1.6.5.apk</pre>
@@ -753,7 +783,7 @@ adb install -r shisen-tv-release-v1.6.5.apk</pre>
     </main>
 
     <footer>
-      <span>Shisen (視線) · GPL-3.0 · Ketersediaan stream &amp; subtitle bergantung pada sumber pihak ketiga.</span>
+      <span data-i18n="footer_note">Shisen (視線) · GPL-3.0 · Ketersediaan stream &amp; subtitle bergantung pada sumber pihak ketiga.</span>
       <div class="foot-links">
         <a href="https://github.com/asfaraguest/shisen" target="_blank" rel="noopener">Source Code</a>
         <a id="footer-releases-link" href="https://drive.google.com/drive/folders/1pteo0r9yV5QzQxQ2XgJnMGyql2Wdv5Vk" target="_blank" rel="noopener">Releases</a>
@@ -764,6 +794,161 @@ adb install -r shisen-tv-release-v1.6.5.apk</pre>
   </div>
 
   <script>
+    // Dual-language ID/EN switcher
+    const I18N = {
+      id: {
+        nav_features: 'Fitur',
+        nav_sources: 'Sumber',
+        nav_license: 'Lisensi',
+        eyebrow: 'Android Native · Guest-Only',
+        hero_title: 'Nonton anime tanpa iklan, tanpa login.',
+        hero_lead: 'Pemutar anime Java native untuk ponsel Android dan Android TV. Ringan, tanpa akun, dan tanpa pelacakan.',
+        note_prefix: 'Android 7.0+ · GPL-3.0 · ',
+        all_releases: 'Semua rilis',
+        spec_source_k: 'Sumber',
+        spec_source_v: '3-Tier Fallback',
+        spec_data_v: 'SQLite Lokal',
+        sec_feat_title: 'Ringkas, langsung putar',
+        feat1_desc: 'Menggabungkan track Fansub Indonesia (bila tersedia) dengan terjemahan mesin serta pengisian baris Signs/OP/ED.',
+        feat2_k: 'TEMA',
+        feat2_title: '8 Tampilan',
+        feat2_desc: 'Dari Biru Neon (SAO), Eva-01 Magi HUD, YoRHa, Sakura, hingga Liquid Glass untuk katalog dan kontrol pemutar.',
+        feat3_k: 'PERANGKAT',
+        feat3_desc: 'Gesture OSD & PiP di ponsel; navigasi D-Pad dan Leanback Launcher di Android TV.',
+        sec_src_title: 'Sumber Konten & Subtitle',
+        sec_src_sub: 'MULTI-SOURCE · PARITAS TATAP',
+        src1_desc: 'Mencoba beberapa sumber publik secara berjenjang jika salah satu server sedang tidak merespons.',
+        pill_anime_mirror: 'Mirror Anime (Tier 1–3)',
+        pill_toku_mirror: 'Mirror Tokusatsu',
+        src2_k: 'METADATA & SKIP',
+        src2_title: 'Katalog & Segmen',
+        src2_desc: 'Jadwal tayang, sinopsis, thumbnail episode, serta skip segmen OP/ED jika datanya tersedia.',
+        src3_k: 'SUBTITLE & AI',
+        src3_title: 'Fansub & Terjemahan',
+        src3_desc: 'Mengambil subtitle eksternal bila tersedia, terjemahan mesin, serta opsi AI dengan API key milik pengguna sendiri.',
+        sec_comp_title: 'Elemen Aplikasi & Lisensi',
+        comp_k: 'ELEMEN & STACK',
+        comp_title: 'Komponen Inti Shisen',
+        comp_dns: 'Resolusi DNS Alternatif',
+        comp_jsoup: 'Parser HTML & Scraper',
+        comp_xz: 'Dekompresi Arsip Subtitle',
+        comp_sqlite: 'SQLite Lokal & Canvas Drawable',
+        comp_sqlite_desc: 'Cache, Tema, Riwayat',
+        lic_k: 'LISENSI & PRIVASI',
+        lic_desc: 'Kode sumber <strong>Shisen</strong> dirilis di bawah lisensi <strong>GPL-3.0</strong>. Anda bebas mempelajari, memodifikasi, dan mendistribusikan ulang selama tetap menyertakan lisensi yang sama.',
+        priv1_k: 'Mode Akses',
+        priv1_v: 'Guest-Only (Tanpa Login)',
+        priv2_k: 'Telemetri & Iklan',
+        priv2_v: 'Tidak Ada',
+        priv3_k: 'Penyimpanan Data',
+        priv3_v: 'Lokal di Perangkat (SQLite)',
+        priv4_k: 'Varian Resmi',
+        priv5_k: 'Bahasa Antarmuka',
+        sec_tv_title: 'Pasang di Android TV',
+        sec_tv_sub: 'PILIH METODE',
+        tv_dl_1: 'Pasang aplikasi <strong>Downloader</strong> dari Google Play Store di Android TV.',
+        tv_dl_2_a: 'Buka',
+        tv_dl_2_b: 'di browser Downloader.',
+        tv_dl_3_a: 'Pilih berkas',
+        tv_dl_3_b: 'lalu izinkan instalasi dari sumber tidak dikenal saat diminta.',
+        tv_sftv_1: 'Unduh APK <strong>Shisen TV</strong> di ponsel lewat tombol di atas.',
+        tv_sftv_2: 'Buka <strong>Send Files to TV</strong> di TV (pilih <em>Receive</em>) dan di ponsel (pilih <em>Send</em>) pada Wi-Fi yang sama.',
+        tv_sftv_3: 'Buka File Manager di TV → folder <code>Download</code> → instal APK.',
+        tv_adb_1: 'Aktifkan <strong>USB / Network Debugging</strong> di Developer Options TV.',
+        tv_adb_2: 'Jalankan perintah berikut dari komputer pada jaringan Wi-Fi yang sama:',
+        footer_note: 'Shisen (視線) · GPL-3.0 · Ketersediaan stream & subtitle bergantung pada sumber pihak ketiga.'
+      },
+      en: {
+        nav_features: 'Features',
+        nav_sources: 'Sources',
+        nav_license: 'License',
+        eyebrow: 'Native Android · Guest-Only',
+        hero_title: 'Watch anime without ads or login.',
+        hero_lead: 'Native Java anime player for Android phones and Android TV. Lightweight, no account required, and zero tracking.',
+        note_prefix: 'Android 7.0+ · GPL-3.0 · ',
+        all_releases: 'All releases',
+        spec_source_k: 'Sources',
+        spec_source_v: '3-Tier Fallback',
+        spec_data_v: 'Local SQLite',
+        sec_feat_title: 'Clean, ready to play',
+        feat1_desc: 'Merges Indonesian fansub tracks (when available) with machine translation and Signs/OP/ED gap-fill.',
+        feat2_k: 'THEMES',
+        feat2_title: '8 Themes',
+        feat2_desc: 'From Neon Blue (SAO), Eva-01 Magi HUD, YoRHa, Sakura, to Liquid Glass across catalog and player controls.',
+        feat3_k: 'DEVICES',
+        feat3_title: 'Mobile & TV',
+        feat3_desc: 'OSD gestures & PiP on phones; D-Pad navigation and Leanback Launcher on Android TV.',
+        sec_src_title: 'Content & Subtitle Sources',
+        sec_src_sub: 'MULTI-SOURCE · TATAP PARITY',
+        src1_desc: 'Tries multiple public sources in sequence if one server is temporarily unresponsive.',
+        pill_anime_mirror: 'Anime Mirrors (Tier 1–3)',
+        pill_toku_mirror: 'Tokusatsu Mirrors',
+        src2_k: 'METADATA & SKIP',
+        src2_title: 'Catalog & Segments',
+        src2_desc: 'Airing schedules, synopses, episode thumbnails, and OP/ED skip segments when data is available.',
+        src3_k: 'SUBTITLES & AI',
+        src3_title: 'Fansubs & Translation',
+        src3_desc: 'Fetches external subtitles when available, machine translation, plus optional BYOK AI using your own API key.',
+        sec_comp_title: 'App Stack & License',
+        comp_k: 'STACK & ELEMENTS',
+        comp_title: 'Shisen Core Components',
+        comp_dns: 'Alternative DNS Resolution',
+        comp_jsoup: 'HTML Parser & Scraper',
+        comp_xz: 'Subtitle Archive Decompression',
+        comp_sqlite: 'Local SQLite & Canvas Drawables',
+        comp_sqlite_desc: 'Cache, Themes, History',
+        lic_k: 'LICENSE & PRIVACY',
+        lic_desc: '<strong>Shisen</strong> source code is released under <strong>GPL-3.0</strong>. You are free to study, modify, and redistribute it under the same license.',
+        priv1_k: 'Access Mode',
+        priv1_v: 'Guest-Only (No Login)',
+        priv2_k: 'Telemetry & Ads',
+        priv2_v: 'None',
+        priv3_k: 'Data Storage',
+        priv3_v: 'On-Device (SQLite)',
+        priv4_k: 'Official Variants',
+        priv5_k: 'UI Languages',
+        sec_tv_title: 'Install on Android TV',
+        sec_tv_sub: 'CHOOSE METHOD',
+        tv_dl_1: 'Install the <strong>Downloader</strong> app from Google Play Store on Android TV.',
+        tv_dl_2_a: 'Open',
+        tv_dl_2_b: 'in the Downloader browser.',
+        tv_dl_3_a: 'Select',
+        tv_dl_3_b: 'and allow installation from unknown sources when prompted.',
+        tv_sftv_1: 'Download the <strong>Shisen TV</strong> APK on your phone using the button above.',
+        tv_sftv_2: 'Open <strong>Send Files to TV</strong> on your TV (<em>Receive</em>) and phone (<em>Send</em>) on the same Wi-Fi.',
+        tv_sftv_3: 'Open File Manager on TV → <code>Download</code> folder → install the APK.',
+        tv_adb_1: 'Enable <strong>USB / Network Debugging</strong> in TV Developer Options.',
+        tv_adb_2: 'Run these commands from a computer on the same Wi-Fi network:',
+        footer_note: 'Shisen (視線) · GPL-3.0 · Stream & subtitle availability depends on third-party sources.'
+      }
+    };
+
+    function setLanguage(lang) {
+      const dict = I18N[lang] || I18N.id;
+      document.documentElement.lang = lang;
+      localStorage.setItem('shisen_site_lang', lang);
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+      });
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (dict[key] !== undefined) el.textContent = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.dataset.i18nHtml;
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+    });
+
+    const savedLang = localStorage.getItem('shisen_site_lang');
+    if (savedLang === 'en' || savedLang === 'id') {
+      setLanguage(savedLang);
+    }
+
     // Tab switching
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
