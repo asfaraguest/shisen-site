@@ -350,6 +350,57 @@
       gap: 22px;
     }
 
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .spec-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .spec-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.96rem;
+      color: var(--muted);
+    }
+
+    .spec-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .spec-list strong { color: var(--ink); font-weight: 600; }
+    .spec-list .lic {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent-bright);
+      white-space: nowrap;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--ink);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      padding: 5px 11px;
+      border-radius: 4px;
+    }
+
     .feat {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -472,7 +523,7 @@
         padding: 48px 0;
         gap: 36px;
       }
-      .grid-3 { grid-template-columns: 1fr; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
       nav { gap: 16px; font-size: 0.92rem; }
     }
 
@@ -491,6 +542,8 @@
       </a>
       <nav>
         <a href="#fitur">Fitur</a>
+        <a href="#sumber">Sumber</a>
+        <a href="#komponen">Lisensi</a>
         <a href="#tv">Android TV</a>
         <a href="https://github.com/asfaraguest/shisen" target="_blank" rel="noopener">GitHub</a>
       </nav>
@@ -563,6 +616,86 @@
             <div class="feat-k">03 / NAVIGASI</div>
             <h3>Dual-Form UI</h3>
             <p>Gesture OSD &amp; PiP di ponsel; 10-foot UI berbasis D-Pad dan Leanback Launcher khusus Android TV / Google TV.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="sumber">
+        <div class="sec-head">
+          <h2>Sumber Konten &amp; Subtitle</h2>
+          <span class="sec-sub">MULTI-SOURCE · PARITAS TATAP</span>
+        </div>
+        <div class="grid-3">
+          <article class="feat">
+            <div class="feat-k">STREAM VIDEO</div>
+            <h3>Anime &amp; Tokusatsu</h3>
+            <p>Resolusi berjenjang otomatis dengan fallback saat salah satu server sibuk.</p>
+            <div class="pill-row">
+              <span class="pill">HiAnime</span>
+              <span class="pill">AniChan</span>
+              <span class="pill">Otakudesu</span>
+              <span class="pill">Miruro</span>
+              <span class="pill">Tokuplay</span>
+              <span class="pill">Internet Archive</span>
+            </div>
+          </article>
+          <article class="feat">
+            <div class="feat-k">METADATA &amp; SKIP</div>
+            <h3>Katalog &amp; Segmen</h3>
+            <p>Jadwal tayang, sinopsis, thumbnail episode, serta deteksi OP/ED otomatis.</p>
+            <div class="pill-row">
+              <span class="pill">AniList GraphQL</span>
+              <span class="pill">AniZip</span>
+              <span class="pill">AniSkip v2</span>
+              <span class="pill">Tatap Parity</span>
+            </div>
+          </article>
+          <article class="feat">
+            <div class="feat-k">SUBTITLE &amp; AI</div>
+            <h3>Fansub &amp; Terjemahan</h3>
+            <p>Smart Merge fansub ID/EN dengan terjemahan cepat serta opsi AI BYOK milik pengguna.</p>
+            <div class="pill-row">
+              <span class="pill">AnimeTosho</span>
+              <span class="pill">OpenSubtitles</span>
+              <span class="pill">Kitsunekko</span>
+              <span class="pill">Google GTX</span>
+              <span class="pill">DeepTranslate</span>
+              <span class="pill">AI BYOK (Gemini/Groq/OpenAI/NIM/Ollama)</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="komponen">
+        <div class="sec-head">
+          <h2>Elemen Aplikasi &amp; Lisensi</h2>
+          <span class="sec-sub">PURE NATIVE JAVA · GPL-3.0</span>
+        </div>
+        <div class="grid-2">
+          <article class="feat">
+            <div class="feat-k">ELEMEN &amp; STACK</div>
+            <h3>Komponen Inti Shisen</h3>
+            <ul class="spec-list">
+              <li><span><strong>Media3 ExoPlayer</strong> (HLS, OkHttp, UI, Session)</span><span class="lic">Apache-2.0</span></li>
+              <li><span><strong>OkHttp 4.12 + DNS-over-HTTPS</strong> (Anti-Blokir)</span><span class="lic">Apache-2.0</span></li>
+              <li><span><strong>Material &amp; AndroidX</strong> (AppCompat, RecyclerView, CardView)</span><span class="lic">Apache-2.0</span></li>
+              <li><span><strong>Jsoup 1.17</strong> (Parser HTML &amp; Scraper)</span><span class="lic">MIT</span></li>
+              <li><span><strong>XZ for Java 1.9</strong> (Dekompresi Arsip Subtitle)</span><span class="lic">0BSD / PD</span></li>
+              <li><span><strong>SQLite Lokal &amp; Canvas Drawable</strong> (Cache, Tema, Riwayat)</span><span class="lic">Native Android</span></li>
+            </ul>
+          </article>
+          <article class="feat">
+            <div class="feat-k">LISENSI &amp; PRIVASI</div>
+            <h3>GNU General Public License v3.0</h3>
+            <p style="margin-bottom: 14px;">
+              Kode sumber <strong>Shisen</strong> dirilis di bawah lisensi <strong>GPL-3.0</strong>. Anda bebas mempelajari, memodifikasi, dan mendistribusikan ulang selama tetap menyertakan lisensi yang sama.
+            </p>
+            <ul class="spec-list">
+              <li><span><strong>Mode Akses</strong></span><span class="lic">Guest-Only (Tanpa Login)</span></li>
+              <li><span><strong>Telemetri &amp; Iklan</strong></span><span class="lic">Nihil / Offline-First DB</span></li>
+              <li><span><strong>Varian Resmi</strong></span><span class="lic">Mobile &amp; Android TV</span></li>
+              <li><span><strong>Bahasa Antarmuka</strong></span><span class="lic">ID · EN · JA · ES</span></li>
+            </ul>
           </article>
         </div>
       </section>
