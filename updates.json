@@ -1,20 +1,20 @@
 [
   {
-    "tag_name": "v1.6.8",
+    "tag_name": "v1.6.9",
     "prerelease": false,
     "draft": false,
     "html_url": "https://drive.google.com/drive/folders/1pteo0r9yV5QzQxQ2XgJnMGyql2Wdv5Vk",
-    "body": "Rilis stabil Shisen v1.6.8: perbaikan tombol, badge, dan input yang sebelumnya nyangkut di style glassmorph agar mengikuti seluruh 8 tema aktif di Mobile & Android TV.",
+    "body": "Rilis stabil Shisen v1.6.9: perbaikan tombol header fitur dan tombol close dialog yang sebelumnya nyangkut di style glassmorph agar mengikuti ke-8 tema aktif di Mobile & Android TV.",
     "assets": [
       {
-        "name": "shisen-release-v1.6.8.apk",
-        "size": 5603729,
-        "browser_download_url": "https://drive.usercontent.google.com/download?id=1vUZxcNhYdX72TcSrvLF4CGE_S8Wv47M-&export=download&confirm=t"
+        "name": "shisen-release-v1.6.9.apk",
+        "size": 5603274,
+        "browser_download_url": "https://drive.usercontent.google.com/download?id=1ptFoBuRpFN9ejnBJtHBCXUbkc0dQce4d&export=download&confirm=t"
       },
       {
-        "name": "shisen-tv-release-v1.6.8.apk",
-        "size": 5784263,
-        "browser_download_url": "https://drive.usercontent.google.com/download?id=1xCV0T_irSqsPi0uZ4CNxYDTSxFb8svaP&export=download&confirm=t"
+        "name": "shisen-tv-release-v1.6.9.apk",
+        "size": 5784261,
+        "browser_download_url": "https://drive.usercontent.google.com/download?id=1Y943kTgr5Cb6QLI2gMj1t7uGUISuZudF&export=download&confirm=t"
       }
     ]
   }
