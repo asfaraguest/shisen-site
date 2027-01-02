@@ -1,20 +1,20 @@
 [
   {
-    "tag_name": "v1.6.7",
+    "tag_name": "v1.6.8",
     "prerelease": false,
     "draft": false,
     "html_url": "https://drive.google.com/drive/folders/1pteo0r9yV5QzQxQ2XgJnMGyql2Wdv5Vk",
-    "body": "Rilis stabil Shisen v1.6.7: perapian ukuran tombol, jarak antar elemen (skala 8dp/4dp), dan konsistensi UX Detail Anime di Mobile & Android TV.",
+    "body": "Rilis stabil Shisen v1.6.8: perbaikan tombol, badge, dan input yang sebelumnya nyangkut di style glassmorph agar mengikuti seluruh 8 tema aktif di Mobile & Android TV.",
     "assets": [
       {
-        "name": "shisen-release-v1.6.7.apk",
-        "size": 5602754,
-        "browser_download_url": "https://drive.usercontent.google.com/download?id=1A2Rc47_HhoPlz-3NyyAI2nHrPZlkgstQ&export=download&confirm=t"
+        "name": "shisen-release-v1.6.8.apk",
+        "size": 5603729,
+        "browser_download_url": "https://drive.usercontent.google.com/download?id=1vUZxcNhYdX72TcSrvLF4CGE_S8Wv47M-&export=download&confirm=t"
       },
       {
-        "name": "shisen-tv-release-v1.6.7.apk",
-        "size": 5783827,
-        "browser_download_url": "https://drive.usercontent.google.com/download?id=1sXBLeDswNfaEjDsn8lSeXb4quQM9PMTW&export=download&confirm=t"
+        "name": "shisen-tv-release-v1.6.8.apk",
+        "size": 5784263,
+        "browser_download_url": "https://drive.usercontent.google.com/download?id=1xCV0T_irSqsPi0uZ4CNxYDTSxFb8svaP&export=download&confirm=t"
       }
     ]
   }
